@@ -98,11 +98,6 @@ export type PublicPortfolioItem = {
   brand: { name: string; slug: string } | null
 }
 
-/**
- * Portfolio général : contenus publiés, cochés « portfolio général »,
- * dont la marque est active (ou contenu général sans marque).
- * Un contenu d'une marque désactivée n'apparaît jamais publiquement.
- */
 const itemColumns = {
   id: portfolioItems.id,
   title: portfolioItems.title,
@@ -117,6 +112,11 @@ const itemColumns = {
 
 const itemOrder = [asc(portfolioItems.displayOrder), desc(portfolioItems.publicationDate), asc(portfolioItems.title)]
 
+/**
+ * Portfolio général : contenus publiés, cochés « portfolio général »,
+ * dont la marque est active (ou contenu général sans marque).
+ * Un contenu d'une marque désactivée n'apparaît jamais publiquement.
+ */
 export async function selectGeneralPortfolio(db: Database): Promise<PublicPortfolioItem[]> {
   const rows = await db
     .select({ ...itemColumns, brandName: brands.name, brandSlug: brands.slug })

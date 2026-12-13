@@ -73,7 +73,7 @@ Décision du client : pas d'implémentation cryptographique maison. Better Auth 
 - adaptateur Drizzle officiel : ses tables (`user`, `session`, `account`, `verification`) sont ajoutées par une migration dédiée en Phase 4 ;
 - compatibilité vérifiée : peer dependencies `next ^16`, `drizzle-orm ^0.45.2`, `zod ^4`.
 
-Garde à deux niveaux : `proxy.ts` (le nouveau nom du middleware dans Next.js 16) redirige `/admin/*` sans cookie vers la connexion, **et** chaque page, Server Action et route admin revérifie la session côté serveur (la documentation Next.js 16 rappelle que le proxy seul ne suffit jamais).
+Détail et règles obligatoires : [SECURITY_ARCHITECTURE.md](SECURITY_ARCHITECTURE.md). Garde à plusieurs niveaux : `proxy.ts` (le nouveau nom du middleware dans Next.js 16) redirige `/admin/*` sans cookie vers la connexion, **et** chaque page, Server Action et route admin revérifie la session côté serveur (la documentation Next.js 16 rappelle que le proxy seul ne suffit jamais).
 
 Premier compte : script `npm run admin:create`, qui demande l'email et le mot de passe dans le terminal et crée le compte par l'API serveur de Better Auth. **Aucun mot de passe par défaut dans le dépôt.** Le secret de session (`BETTER_AUTH_SECRET`) est une variable d'environnement serveur.
 

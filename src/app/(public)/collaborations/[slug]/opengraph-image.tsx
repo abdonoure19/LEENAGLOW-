@@ -18,7 +18,9 @@ const font = (file: string) => readFile(join(process.cwd(), 'assets/fonts', file
 export default async function Image({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
   const page = isValidSlug(slug) ? await getBrandPage(slug) : null
-  const name = page?.brand.name ?? 'Collaborations'
+  // Marque inconnue ou inactive : aucune image (D23), comme la page.
+  if (!page) return new Response('Introuvable', { status: 404 })
+  const name = page.brand.name
   const [serif, serifExt, sans] = await Promise.all([
     font('dm-serif-display-latin-400-normal.woff'),
     font('dm-serif-display-latin-ext-400-normal.woff'),

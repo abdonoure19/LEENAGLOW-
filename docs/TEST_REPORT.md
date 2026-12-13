@@ -145,3 +145,19 @@ Desktop 1440 px clair : hero, à propos, audience, services, unboxing épinglé 
 - Logos de marque et miniatures distantes : aucun fichier fourni ; l'affichage d'images distantes nécessitera `images.remotePatterns` et la CSP `img-src` du stockage choisi (Phase 5).
 - Invalidation immédiate après modification (dashboard, Phase 5) : d'ici là, revalidation horaire.
 - Appareils réels, Firefox, Safari, lecteurs d'écran réels.
+
+### Clôture de la Phase 3 (14/12/2026)
+Relecture complète du diff `9ac00e9..0435e80` (53 fichiers, aucune suppression ; `git fsck` sans erreur ; historique linéaire).
+
+Corrections apportées :
+- L'image de partage d'une marque inactive ou inconnue répondait 200 (image générique), contrairement à D23 → renvoie désormais 404 ; test e2e ajouté (chemin réel de l'image, suffixe propre au build).
+- Commentaire de documentation de `selectGeneralPortfolio` déplacé au bon endroit ; export inutilisé `resetBrandSlugCache` retiré.
+
+10 pages au build contre 9 marques affichées : le build de **développement** lit la base locale où les 10 marques du seed sont actives ; la base **e2e** désactive Biova exprès, et son build pré-génère bien 9 pages (`prerender-manifest.json` des deux builds comparés).
+
+Captures `docs/captures/phase-3/` : 10 fichiers relus (liste, page complète, page vide ; 1440 / 768 / 390 px ; sombre).
+
+| Commande | Résultat |
+|---|---|
+| `npm run check` | ✅ tsc 0 erreur, eslint 0 erreur, Vitest 121/121 |
+| `npm run test:e2e` | ✅ 88 réussis, 22 ignorés volontairement, 0 échec |

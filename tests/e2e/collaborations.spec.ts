@@ -91,6 +91,15 @@ test.describe('page marque', () => {
       expect(res.status(), path).toBe(404)
       expect(await res.text(), path).toContain('noindex')
     }
+    // Pas d'image de partage pour une marque inactive ou inconnue.
+    // Chemin réel de l'image (suffixe propre au build), pris sur une marque active.
+    const html = await (await request.get('/collaborations/glow-me')).text()
+    const ogPath = new URL(html.match(/<meta property="og:image" content="([^"]+)"/)![1]!.replaceAll('&amp;', '&')).pathname
+    expect((await request.get(ogPath)).status()).toBe(200)
+    for (const slug of ['biova', 'inconnue']) {
+      const res = await request.get(ogPath.replace('/glow-me/', `/${slug}/`))
+      expect(res.status(), slug).toBe(404)
+    }
     await open(page, '/collaborations/biova', 404)
     await expect(page.getByRole('main')).not.toContainText('Biova')
     await expect(page.getByRole('link', { name: /Revenir à l.accueil/ })).toBeVisible()

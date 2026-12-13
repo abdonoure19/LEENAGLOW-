@@ -52,6 +52,8 @@ Tout le développement se fait **en local** (base PGlite locale + stockage local
 
 **Objectif** : un `/admin` inaccessible sans connexion, avec une connexion robuste.
 
+> Préparation détaillée : [PHASE_4_READINESS.md](PHASE_4_READINESS.md). Règles de sécurité obligatoires (le proxy n'est qu'un confort) : [SECURITY_ARCHITECTURE.md](SECURITY_ARCHITECTURE.md).
+
 | | |
 |---|---|
 | Fonctionnalités | Better Auth (email/mot de passe, inscription désactivée, sessions en base, limitation de débit) + migration de ses tables ; `requireAdmin()` ; `proxy.ts` de redirection ; page de connexion ; déconnexion ; script `npm run admin:create` / réinitialisation ; layout admin (barre latérale desktop, navigation mobile) ; vue d'ensemble (7 indicateurs depuis la base + 4 raccourcis) ; `noindex` |

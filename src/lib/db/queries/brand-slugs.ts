@@ -26,8 +26,3 @@ export async function isActiveBrandSlug(slug: string): Promise<boolean | null> {
     return null
   }
 }
-
-/** Pour les tests. */
-export function resetBrandSlugCache() {
-  cache = null
-}
