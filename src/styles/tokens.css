@@ -1,0 +1,79 @@
+/*
+ * Tokens de la direction artistique LeenaGlow (cahier §3.2, §3.3),
+ * repris du prototype (reference/prototype-html/index.html).
+ *
+ * Différence volontaire avec le prototype : le mode sombre n'utilise plus
+ * `light-dark()`, non supporté par les navigateurs mobiles plus anciens
+ * (toutes les couleurs disparaissaient). On utilise des variables classiques
+ * redéfinies par media query, avec forçage possible via data-theme.
+ */
+
+:root {
+  /* Palette officielle */
+  --beige: #f4ede2;
+  --sand: #e9dcc6;
+  --deep: #24402f;
+  --sage: #9cbf9f;
+  --off: #fffdf9;
+
+  /* Teintes dérivées présentes dans le prototype */
+  --deep-hover: #33573f;
+  --night: #132119;
+  --ink-dark: #1d2f24;
+  --whatsapp: #25d366;
+
+  /* Rôles — thème clair */
+  --bg: var(--beige);
+  --bg2: var(--sand);
+  --card: var(--off);
+  --ink: var(--ink-dark);
+  --soft: #5e6c62;
+  --line: #d9cab1;
+  --brand: var(--deep);
+
+  /* Typographie (polices injectées par next/font dans le layout) */
+  --font-serif: var(--font-dm-serif), 'DM Serif Display', Georgia, serif;
+  --font-sans: var(--font-manrope), Manrope, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Mise en page */
+  --gutter: max(5vw, 16px);
+  --wrap: 1240px;
+  --wrap-wide: 1340px;
+  --radius-sm: 16px;
+  --radius-md: 26px;
+  --radius-lg: 32px;
+  --radius-pill: 999px;
+  --header-offset: 84px;
+
+  /* Mouvement */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.7, 0, 0.2, 1);
+
+  color-scheme: light;
+}
+
+/* Thème sombre automatique, sauf si l'on force le clair */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg: #132119;
+    --bg2: #1a2b21;
+    --card: #1f3327;
+    --ink: var(--beige);
+    --soft: #b9c7bb;
+    --line: #2c4435;
+    --brand: var(--sage);
+    color-scheme: dark;
+  }
+}
+
+/* Thème sombre forcé */
+:root[data-theme='dark'] {
+  --bg: #132119;
+  --bg2: #1a2b21;
+  --card: #1f3327;
+  --ink: var(--beige);
+  --soft: #b9c7bb;
+  --line: #2c4435;
+  --brand: var(--sage);
+  color-scheme: dark;
+}
