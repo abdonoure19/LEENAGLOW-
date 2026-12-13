@@ -65,6 +65,7 @@ Les données de développement sont dans `./.data/pglite` (ignoré par git). Pou
 | `npm run db:migrate` | Applique les migrations |
 | `npm run db:seed` | Données initiales du cahier (idempotent : ne recrée rien, n'écrase rien) |
 | `npm run db:setup` | `db:migrate` puis `db:seed` |
+| `npm run test:e2e` | Tests de bout en bout Playwright + axe (Edge installé requis ; base éphémère et build `.next-e2e` séparés, ~2 min) |
 
 ## Variables d'environnement
 
@@ -73,15 +74,18 @@ Voir [.env.example](.env.example). Elles sont validées au démarrage ([src/lib/
 ## Organisation
 
 ```
-src/app/             routes (page provisoire, erreurs, /api/health)
+src/app/(public)/    page d'accueil et cadre public (navigation, contact, WhatsApp)
+src/app/             erreurs, /api/health
+src/components/public/  sections du site (une par fichier + module CSS)
 src/components/ui/   composants partagés (Logo provisoire)
+src/content/         textes éditoriaux de l'accueil (à faire valider)
 src/lib/db/          schéma, client, seed, requêtes publiques
 src/lib/validation/  schémas Zod (statistiques, marques, contenus, paramètres)
 src/lib/             env, erreurs, format, slug, domaine, cache
 src/styles/          tokens et styles globaux repris du prototype
 drizzle/             migrations SQL versionnées
-scripts/             migrate, seed
-tests/               unit/, integration/
+scripts/             migrate, seed, données et serveur e2e
+tests/               unit/, integration/, e2e/
 ```
 
 ## Déploiement

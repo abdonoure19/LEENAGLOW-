@@ -1,0 +1,413 @@
+/* Repris du prototype (section HERO), adapté en module. */
+.hero {
+  position: relative;
+  overflow-x: clip;
+  background:
+    radial-gradient(60% 70% at 78% 45%, color-mix(in srgb, var(--sand) 90%, transparent), transparent 70%),
+    var(--bg);
+}
+
+.inner {
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: clamp(16px, 3vw, 48px);
+  max-width: var(--wrap-wide);
+  margin: auto;
+  padding: 110px max(4vw, 16px) 56px;
+}
+
+.eyebrow {
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--soft);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: 0;
+}
+
+.eyebrow span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.available::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #4caf6a;
+  box-shadow: 0 0 0 4px #4caf6a2e;
+}
+
+.title {
+  font-size: clamp(74px, 12.5vw, 188px);
+  line-height: 0.86;
+  margin: 22px 0 26px;
+  letter-spacing: -0.025em;
+}
+
+.word {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+}
+
+.word2 {
+  font-style: italic;
+  color: var(--brand);
+  padding-left: 0.5em;
+}
+
+.sub {
+  font: 400 clamp(22px, 2.3vw, 30px) / 1.2 var(--font-serif);
+  max-width: 20ch;
+  margin: 0 0 14px;
+}
+
+.cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 26px;
+  margin-top: 28px;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.contact a {
+  text-decoration: none;
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  min-height: 44px;
+}
+
+.contact svg {
+  color: var(--brand);
+  flex: none;
+}
+
+/* ── Scène ─────────────────────────────── */
+.stage {
+  position: relative;
+  aspect-ratio: 1 / 1.04;
+  width: 100%;
+  max-width: 640px;
+  justify-self: center;
+}
+
+.lay {
+  position: absolute;
+}
+
+.float {
+  width: 100%;
+  height: 100%;
+  animation: float 7s ease-in-out infinite;
+}
+
+.lay svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+@keyframes float {
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+.arch {
+  left: 15%;
+  right: 15%;
+  top: 2%;
+  bottom: 15%;
+  border-radius: 999px 999px 28px 28px;
+  background: linear-gradient(170deg, #efe3cf, #d9c7a8 70%, #cdb995);
+  box-shadow: inset 0 -40px 80px -40px #8f7550aa;
+}
+
+.arch::after {
+  content: '';
+  position: absolute;
+  inset: 6%;
+  border-radius: inherit;
+  border: 1px solid #ffffff66;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .arch {
+    background: linear-gradient(170deg, #2a4334, #1a2c21);
+  }
+}
+
+:root[data-theme='dark'] .arch {
+  background: linear-gradient(170deg, #2a4334, #1a2c21);
+}
+
+.sun {
+  left: 52%;
+  top: 12%;
+  width: 30%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 40%, #fffdf9, #f4ead8 55%, transparent 72%);
+  opacity: 0.9;
+}
+
+.blob {
+  left: -2%;
+  top: 26%;
+  width: 46%;
+  aspect-ratio: 1;
+  border-radius: 44% 56% 61% 39% / 49% 41% 59% 51%;
+  background: var(--sage);
+  opacity: 0.55;
+}
+
+.pod {
+  left: 14%;
+  right: 14%;
+  bottom: 6%;
+  height: 15%;
+}
+
+.pod i {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: linear-gradient(#e9dcc6, #d2bf9e);
+}
+
+.pod i:first-child {
+  top: 24%;
+  background: linear-gradient(#c8b28d, #a99170);
+}
+
+.pod i:last-child {
+  bottom: 30%;
+  background: radial-gradient(60% 70% at 50% 40%, #fffdf9, #efe4d2);
+}
+
+.shadow {
+  position: absolute;
+  height: 6%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #2a1f12aa, transparent);
+  opacity: 0.55;
+}
+
+.sa { left: 37%; bottom: 19%; width: 30%; }
+.sb { left: 8%; bottom: 9%; width: 38%; }
+.sc { right: 8%; bottom: 12%; width: 18%; }
+
+.serum { left: 38%; bottom: 20%; width: 24%; height: 56%; }
+.jar { left: 6%; bottom: 10%; width: 36%; height: 27%; }
+.lip { right: 12%; bottom: 13%; width: 10%; height: 34%; }
+.pump { right: 22%; bottom: 20%; width: 15%; height: 36%; }
+.tube { left: 22%; bottom: 22%; width: 12%; height: 36%; }
+.tube svg { transform: rotate(-10deg); }
+.lf1 { left: 4%; top: 6%; width: 18%; height: 30%; }
+.lf1 svg { transform: rotate(-28deg); }
+.dp1 { left: 30%; top: 10%; width: 5%; height: 7%; }
+.dp2 { right: 34%; top: 4%; width: 3.5%; height: 5%; }
+.dp3 { left: 18%; top: 46%; width: 3%; height: 4.5%; }
+.swatch { left: 58%; bottom: 2%; width: 40%; height: 12%; }
+
+/* Téléphone (ajout demandé par le cahier §5.2 : « composition avec téléphone ») */
+.phone {
+  right: 1%;
+  top: 9%;
+  width: 27%;
+  aspect-ratio: 9 / 18.5;
+  rotate: 8deg;
+}
+
+.phoneBody {
+  width: 100%;
+  height: 100%;
+  border-radius: 22px;
+  background: var(--night);
+  padding: 6px;
+  box-shadow: 0 30px 60px -28px #0b1a12;
+}
+
+.phoneScreen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 17px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #e9dcc6, var(--sage));
+}
+
+.phoneScreen::before {
+  content: '';
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  width: 30%;
+  height: 9px;
+  margin-left: -15%;
+  border-radius: 6px;
+  background: var(--night);
+  z-index: 2;
+}
+
+.phoneBars {
+  position: absolute;
+  top: 22px;
+  left: 10px;
+  right: 10px;
+  display: flex;
+  gap: 3px;
+}
+
+.phoneBars i {
+  flex: 1;
+  height: 2px;
+  border-radius: 2px;
+  background: #ffffff88;
+}
+
+.phoneBars i:first-child {
+  background: #fff;
+}
+
+.phoneProduct {
+  position: absolute !important;
+  left: 26%;
+  width: 48% !important;
+  top: 20%;
+  height: 50% !important;
+}
+
+.phoneCaption {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: 9%;
+  background: var(--off);
+  color: var(--deep);
+  border-radius: 8px;
+  padding: 5px 6px;
+  font: 700 clamp(8px, 1vw, 11px) / 1.3 var(--font-sans);
+  text-align: center;
+}
+
+.pill {
+  position: absolute;
+  z-index: 3;
+  margin: 0;
+  background: color-mix(in srgb, var(--card) 88%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 10px 16px;
+  box-shadow: 0 22px 44px -24px #24402f88;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--soft);
+  white-space: nowrap;
+}
+
+.pill b {
+  display: block;
+  font: 400 26px / 1.1 var(--font-serif);
+  color: var(--ink);
+}
+
+.pa { left: -3%; top: 58%; }
+.pb { right: -2%; top: 66%; }
+.pc { left: 36%; top: -2%; }
+
+.scrollCue {
+  position: absolute;
+  left: max(4vw, 16px);
+  bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--soft);
+  text-decoration: none;
+  min-height: 44px;
+}
+
+.scrollCue i {
+  width: 1.5px;
+  height: 38px;
+  background: var(--line);
+  position: relative;
+  overflow: hidden;
+}
+
+.scrollCue i::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 40%;
+  background: var(--brand);
+  animation: cue 2s ease-in-out infinite;
+}
+
+@keyframes cue {
+  from { top: -40%; }
+  to { top: 100%; }
+}
+
+@media (max-width: 960px) {
+  .inner {
+    grid-template-columns: 1fr;
+    padding-top: 96px;
+    min-height: auto;
+  }
+
+  .title {
+    font-size: clamp(70px, 22vw, 140px);
+  }
+
+  .stage {
+    max-width: 520px;
+  }
+
+  .scrollCue,
+  .pc {
+    display: none;
+  }
+
+  .pa { left: 0; }
+  .pb { right: 0; }
+}
+
+@media (max-width: 480px) {
+  .pill {
+    padding: 8px 12px;
+  }
+
+  .pill b {
+    font-size: 21px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .float,
+  .scrollCue i::after {
+    animation: none;
+  }
+}

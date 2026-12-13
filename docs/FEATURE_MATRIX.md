@@ -10,32 +10,34 @@
 
 ## 1. Site public — structure et sections
 
+> Mise à jour Phase 2 (13/12/2026) : colonne « Statut » = état réel de l'implémentation. Textes à valider : voir `docs/CONTENT_TODO.md`.
+
 | Fonctionnalité | Exigence du cahier | Prototype existant | Statut | Action |
 |---|---|---|---|---|
-| Navigation fixe | §4.3, §5.1 : Accueil, À propos, Services, Portfolio, Collaborations, Méthode, FAQ, Contact + « Collaborer » | Services, Unboxing, Portfolio, Marques, Audience, Brief + « Collaborer » | 🟡 | Reprendre le style ; aligner les liens sur le cahier ; liens absolus (`/#services`) pour fonctionner depuis les pages marque. |
-| Menu mobile | §4.3, §5.1 : compact et accessible | Plein écran, ouverture circulaire, Échap, blocage du scroll | ✅ | Porter ; ajouter le piège de focus et le retour du focus. |
-| Section active | §5.1 « si pertinent » | Soulignement via calcul au scroll | ✅ | Porter avec `IntersectionObserver`. |
-| Hero | §5.2 : accroche, spécialités, « Envoyer un brief », « Voir mes vidéos », téléphone + email, composition avec **téléphone** et produits, indicateurs animés | Tout sauf le téléphone ; CTA « Voir le portfolio » | 🟡 | Porter la scène ; ajouter un mockup de téléphone 9:16 ; libellé « Voir mes vidéos » ; chiffres depuis la base. |
-| Loader | — | Écran plein 2,4 s | 🟡 | Supprimer, remplacer par l'animation d'entrée du hero. |
-| Bandeau spécialités | §3.6, §5.4 | Marquee vert | ✅ | Porter. |
-| Présentation de Leena (À propos) | §4.1, §4.3, §2.2 ; brief client | **Absente** (3 arguments de confiance seulement) | ❌ | Créer la section : positionnement, « Only honest reviews », spécialités ; portrait si fourni, sinon composition typographique. |
-| Bandeau audience | §5.3 : IG, TikTok, likes, meilleure vidéo, liens, date de mise à jour | 4 chiffres en dur + date en dur | 🟡 | Rendre depuis `statistics` ; date issue de `updated_at`. |
-| Compteurs animés | §5.3, §7.5 : valeur finale = valeur en base, pas de copie | Objet `STATS` en dur dans le JS | 🟡 | La valeur finale est rendue par le serveur dans le HTML ; l'animation la lit depuis le DOM. |
-| Services (4) | §5.4 : composition différenciée | 4 scènes distinctes | ✅ ⚠️ | Porter ; faire valider les tags (« Script inclus », « Sous-titres », langues). |
-| Unboxing — scène spéciale | §3.5 | Boîte animée épinglée au scroll | ✅ | Porter (GSAP via npm). |
-| Spécialités (4) | §5.4 | Grille Skincare / Maquillage / Cheveux / Hygiène | ✅ | Porter. |
-| Studio 3D | Non demandé | Carrousel de produits illustratifs | ⚠️ | Proposition : retirer en v1 (décision client). |
-| Portfolio général | §5.5 : filtrable par catégorie, 9:16, miniatures, clavier, lien original, lien vers la marque | Filtres, rail 9:16, clavier, liens IG ; données en dur | 🟡 ⚠️ | Rendre depuis `portfolio_items` (publiés + `show_in_general_portfolio`) ; ajouter le lien marque ; retirer les faux éléments d'interface Instagram. |
-| Placeholders identifiés | §3.5, §13.8 | Note discrète en bas | 🟡 | Badge visible « Visuel provisoire » sur chaque carte sans miniature. |
-| Section partenaires | §5.6 : marques actives, logo si dispo, nom exact, description, « Découvrir la collaboration », ordre admin, pause au survol | Marquee texte de 10 noms en dur, sans lien | 🟡 | Garder le marquee (décoratif) + ajouter une grille/liste accessible et cliquable vers chaque page. |
-| Vue « Collaborations » | §4.3 : vue de toutes les marques actives | Absente | ❌ | Page `/collaborations`. |
-| Méthode (4 étapes) | §5.7 | 4 étapes + ligne animée | ✅ ⚠️ | Porter ; valider « une série de retouches incluse ». |
-| Générateur de brief | §5.8 : 7 champs, validation, aperçu, retour clair, WhatsApp + email | Tous les champs, aperçu live, WhatsApp, email, copie, brouillon local ; **aucune validation** | 🟡 | Porter ; ajouter validation (marque et au moins un type obligatoires, date ≥ aujourd'hui), messages d'erreur accessibles, confirmation. |
-| FAQ (5) | §5.9 : accordéon, réponses validées | 5 questions | ✅ ⚠️ | Porter ; faire valider chaque réponse. |
-| Contact + footer | §5.10 : tél, WhatsApp, email, IG, TikTok, copie, liens sociaux, navigation secondaire | Tout sauf la navigation secondaire | 🟡 | Porter ; ajouter la navigation secondaire ; coordonnées depuis `settings`. |
-| Bouton WhatsApp flottant | §5.10 | Présent | ✅ | Porter ; vérifier le recouvrement sur mobile. |
-| Mode sombre | §3.7 | Présent via `light-dark()` | 🟡 | Réécrire avec des variables compatibles ; tester chaque section. |
-| `prefers-reduced-motion` | §3.6, §11.2 | Présent | ✅ | Conserver le principe. |
+| Navigation fixe | §4.3, §5.1 : Accueil, À propos, Services, Portfolio, Collaborations, Méthode, FAQ, Contact + « Collaborer » | Services, Unboxing, Portfolio, Marques, Audience, Brief + « Collaborer » | ✅ Phase 2 | Reprendre le style ; aligner les liens sur le cahier ; liens absolus (`/#services`) pour fonctionner depuis les pages marque. |
+| Menu mobile | §4.3, §5.1 : compact et accessible | Plein écran, ouverture circulaire, Échap, blocage du scroll | ✅ Phase 2 | Porter ; ajouter le piège de focus et le retour du focus. |
+| Section active | §5.1 « si pertinent » | Soulignement via calcul au scroll | ✅ Phase 2 | Porter avec `IntersectionObserver`. |
+| Hero | §5.2 : accroche, spécialités, « Envoyer un brief », « Voir mes vidéos », téléphone + email, composition avec **téléphone** et produits, indicateurs animés | Tout sauf le téléphone ; CTA « Voir le portfolio » | ✅ Phase 2 | Porter la scène ; ajouter un mockup de téléphone 9:16 ; libellé « Voir mes vidéos » ; chiffres depuis la base. |
+| Loader | — | Écran plein 2,4 s | ✅ Phase 2 (supprimé) | Supprimer, remplacer par l'animation d'entrée du hero. |
+| Bandeau spécialités | §3.6, §5.4 | Marquee vert | ✅ Phase 2 | Porter. |
+| Présentation de Leena (À propos) | §4.1, §4.3, §2.2 ; brief client | **Absente** (3 arguments de confiance seulement) | ✅ Phase 2 | Créer la section : positionnement, « Only honest reviews », spécialités ; portrait si fourni, sinon composition typographique. |
+| Bandeau audience | §5.3 : IG, TikTok, likes, meilleure vidéo, liens, date de mise à jour | 4 chiffres en dur + date en dur | ✅ Phase 2 | Rendre depuis `statistics` ; date issue de `updated_at`. |
+| Compteurs animés | §5.3, §7.5 : valeur finale = valeur en base, pas de copie | Objet `STATS` en dur dans le JS | ✅ Phase 2 | La valeur finale est rendue par le serveur dans le HTML ; l'animation la lit depuis le DOM. |
+| Services (4) | §5.4 : composition différenciée | 4 scènes distinctes | ✅ Phase 2 | Porter ; faire valider les tags (« Script inclus », « Sous-titres », langues). |
+| Unboxing — scène spéciale | §3.5 | Boîte animée épinglée au scroll | ✅ Phase 2 | Porter (GSAP via npm). |
+| Spécialités (4) | §5.4 | Grille Skincare / Maquillage / Cheveux / Hygiène | ✅ Phase 2 | Porter. |
+| Studio 3D | Non demandé | Carrousel de produits illustratifs | ➖ Retiré (décision client) | Proposition : retirer en v1 (décision client). |
+| Portfolio général | §5.5 : filtrable par catégorie, 9:16, miniatures, clavier, lien original, lien vers la marque | Filtres, rail 9:16, clavier, liens IG ; données en dur | ✅ Phase 2 (lien marque en Phase 3) | Rendre depuis `portfolio_items` (publiés + `show_in_general_portfolio`) ; ajouter le lien marque ; retirer les faux éléments d'interface Instagram. |
+| Placeholders identifiés | §3.5, §13.8 | Note discrète en bas | ✅ Phase 2 | Badge visible « Visuel provisoire » sur chaque carte sans miniature. |
+| Section partenaires | §5.6 : marques actives, logo si dispo, nom exact, description, « Découvrir la collaboration », ordre admin, pause au survol | Marquee texte de 10 noms en dur, sans lien | ✅ Phase 2 (liens vers les pages marque en Phase 3) | Garder le marquee (décoratif) + ajouter une grille/liste accessible et cliquable vers chaque page. |
+| Vue « Collaborations » | §4.3 : vue de toutes les marques actives | Absente | ⏳ Phase 3 | Page `/collaborations`. |
+| Méthode (4 étapes) | §5.7 | 4 étapes + ligne animée | ✅ Phase 2 | Porter ; valider « une série de retouches incluse ». |
+| Générateur de brief | §5.8 : 7 champs, validation, aperçu, retour clair, WhatsApp + email | Tous les champs, aperçu live, WhatsApp, email, copie, brouillon local ; **aucune validation** | ✅ Phase 2 | Porter ; ajouter validation (marque et au moins un type obligatoires, date ≥ aujourd'hui), messages d'erreur accessibles, confirmation. |
+| FAQ (5) | §5.9 : accordéon, réponses validées | 5 questions | ✅ Phase 2 | Porter ; faire valider chaque réponse. |
+| Contact + footer | §5.10 : tél, WhatsApp, email, IG, TikTok, copie, liens sociaux, navigation secondaire | Tout sauf la navigation secondaire | ✅ Phase 2 | Porter ; ajouter la navigation secondaire ; coordonnées depuis `settings`. |
+| Bouton WhatsApp flottant | §5.10 | Présent | ✅ Phase 2 | Porter ; vérifier le recouvrement sur mobile. |
+| Mode sombre | §3.7 | Présent via `light-dark()` | ✅ Phase 2 | Réécrire avec des variables compatibles ; tester chaque section. |
+| `prefers-reduced-motion` | §3.6, §11.2 | Présent | ✅ Phase 2 | Conserver le principe. |
 
 ## 2. Pages de collaboration
 

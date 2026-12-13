@@ -7,6 +7,9 @@ export default defineConfig([
   ...nextTs,
   globalIgnores([
     '.next/**',
+    '.next-e2e/**', // build isolé des tests de bout en bout
+    'test-results/**',
+    'playwright-report/**',
     'out/**',
     'build/**',
     'next-env.d.ts',

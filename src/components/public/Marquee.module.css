@@ -1,0 +1,46 @@
+.marquee {
+  background: var(--deep);
+  color: var(--beige);
+  overflow: hidden;
+  padding: 22px 0;
+  border-block: 1px solid #ffffff14;
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  animation: marquee 38s linear infinite;
+}
+
+.track span {
+  font: italic 400 clamp(30px, 4.4vw, 58px) / 1 var(--font-serif);
+  padding: 0 28px;
+  display: flex;
+  align-items: center;
+  gap: 56px;
+  white-space: nowrap;
+}
+
+.track span::after {
+  content: '';
+  width: 18px;
+  height: 18px;
+  background: var(--sage);
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+}
+
+.marquee:hover .track {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    animation: none;
+  }
+}

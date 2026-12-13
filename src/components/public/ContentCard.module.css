@@ -1,0 +1,147 @@
+.card {
+  /* Bloc conteneur : le texte réservé aux lecteurs d'écran reste dans la carte. */
+  position: relative;
+  flex: 0 0 clamp(230px, 23vw, 290px);
+  scroll-snap-align: start;
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+
+.link {
+  position: relative;
+  display: block;
+  aspect-ratio: 9 / 16;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  color: #fff;
+  text-decoration: none;
+  box-shadow: 0 30px 50px -30px #000;
+  transition: transform 0.5s var(--ease-out), box-shadow 0.5s;
+}
+
+a.link:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 40px 70px -28px #000;
+}
+
+.visual {
+  position: absolute;
+  inset: 0;
+}
+
+.thumb {
+  object-fit: cover;
+}
+
+.placeholderBg {
+  position: absolute;
+  inset: 0;
+}
+
+.placeholderProduct {
+  position: absolute;
+  left: 24%;
+  right: 24%;
+  top: 16%;
+  bottom: 34%;
+  transition: transform 0.7s var(--ease-out);
+}
+
+.placeholderProduct svg {
+  width: 100%;
+  height: 100%;
+}
+
+a.link:hover .placeholderProduct {
+  transform: translateY(-10px) scale(1.06) rotate(-3deg);
+}
+
+.badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  background: #132119cc;
+  color: var(--beige);
+  border-radius: var(--radius-pill);
+  padding: 4px 10px;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.text {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 80px 16px 60px;
+  background: linear-gradient(transparent, #0c1a12ee);
+  display: grid;
+  gap: 6px;
+  justify-items: start;
+}
+
+.category {
+  background: var(--beige);
+  color: var(--deep);
+  border-radius: var(--radius-pill);
+  padding: 3px 11px;
+  font-size: 12.5px;
+  font-weight: 800;
+}
+
+.title {
+  font: 400 25px / 1.05 var(--font-serif);
+}
+
+.meta {
+  font-size: 13px;
+  opacity: 0.85;
+}
+
+.action {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 14px;
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: var(--radius-pill);
+  background: #fffdf9e6;
+  color: var(--deep);
+  font-size: 13.5px;
+  font-weight: 800;
+}
+
+.brand {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: inherit;
+  opacity: 0.85;
+}
+
+.brand a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+}
+
+.brand a:hover {
+  text-decoration: underline;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  a.link:hover,
+  a.link:hover .placeholderProduct {
+    transform: none;
+  }
+}

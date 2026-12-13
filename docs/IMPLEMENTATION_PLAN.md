@@ -20,7 +20,9 @@ Tout le développement se fait **en local** (base PGlite locale + stockage local
 | Tests | Vitest : formatage (`22300 → « 22,3 K »`, `9895 → « 9 895 »`, `461400 → « 461,4 K »`), slugs (`Bissane Lab → bissane-lab`, `Glow Me → glow-me`, accents) ; seed exécuté deux fois → toujours 10 marques ; `npm run build` et `npm run lint` sans erreur |
 | Validation | `npm run dev` affiche une page de test avec les bonnes polices et couleurs ; la base contient exactement les données du cahier |
 
-## Phase 2 — Site public (sections du one-page, branchées sur la base)
+## Phase 2 — Site public (sections du one-page, branchées sur la base) — ✅ TERMINÉE le 13/12/2026
+
+> Réalisé : toutes les sections ci-dessous, branchées sur la base (`src/app/(public)/`, `src/components/public/`). Restent pour la Phase 3 : liens « Découvrir la collaboration » et lien marque des cartes (désactivés pour éviter des 404). Résultats : `docs/TEST_REPORT.md`.
 
 **Objectif** : la page d'accueil complète, fidèle au prototype, alimentée par la base.
 

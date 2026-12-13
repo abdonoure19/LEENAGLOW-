@@ -1,0 +1,133 @@
+.section {
+  background: var(--deep);
+  color: var(--beige);
+  overflow: hidden;
+  position: relative;
+}
+
+.section :global(.kick) {
+  color: var(--sage);
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(24px, 5vw, 80px);
+  align-items: center;
+  max-width: var(--wrap);
+  margin: auto;
+  min-height: 100svh;
+  padding: 110px var(--gutter) 70px;
+}
+
+.inner h2 {
+  color: var(--off);
+  margin: 16px 0 24px;
+}
+
+.inner :global(.lead) {
+  color: #c3d3c5;
+}
+
+.steps {
+  list-style: none;
+  margin: 30px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.steps li {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 14px;
+  padding: 14px 0;
+  border-top: 1px solid #ffffff1f;
+  opacity: 0.42;
+  transition: opacity 0.4s;
+}
+
+.steps li.on {
+  opacity: 1;
+}
+
+.steps b {
+  font: italic 400 22px var(--font-serif);
+  color: var(--sage);
+}
+
+.steps strong {
+  display: block;
+  font-size: 16px;
+}
+
+.steps span {
+  color: #c3d3c5;
+  font-size: 14.5px;
+}
+
+.note {
+  margin-top: 24px;
+  font-size: 13px;
+  color: #a9bcab;
+}
+
+.box {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  aspect-ratio: 1 / 1;
+  justify-self: center;
+}
+
+.boxSvg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* État ouvert par défaut (sans JS / mouvement réduit), comme le prototype. */
+.lid {
+  transform: translate(60px, -150px) rotate(16deg);
+  transform-origin: 50% 100%;
+  transform-box: fill-box;
+  opacity: 0;
+}
+
+.glow {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  top: 10%;
+  bottom: 20%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #9cbf9f55, transparent);
+}
+
+.rise {
+  position: absolute;
+}
+
+.rise svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.r1 { left: 40%; width: 20%; height: 48%; bottom: 36%; transform: translateY(-46%); }
+.r2 { left: 22%; width: 14%; height: 36%; bottom: 38%; transform: translate(-30%, -30%) rotate(-8deg); }
+.r3 { right: 21%; width: 10%; height: 36%; bottom: 38%; transform: translate(30%, -34%) rotate(9deg); }
+.r4 { left: 30%; width: 40%; height: 20%; bottom: 40%; transform: translateY(-20%); }
+
+@media (max-width: 900px) {
+  .inner {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .box {
+    max-width: 440px;
+  }
+}

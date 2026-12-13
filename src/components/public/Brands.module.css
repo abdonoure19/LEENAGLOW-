@@ -1,0 +1,141 @@
+.section {
+  overflow: hidden;
+}
+
+.head {
+  text-align: center;
+  max-width: 760px;
+  margin: 0 auto clamp(40px, 6vw, 72px);
+}
+
+.head h2 {
+  margin: 16px 0 18px;
+}
+
+.head :global(.lead) {
+  margin-inline: auto;
+}
+
+.marquee {
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+
+.row {
+  display: flex;
+  width: max-content;
+  animation: marquee 46s linear infinite;
+}
+
+.reverse {
+  animation-direction: reverse;
+  animation-duration: 52s;
+}
+
+.marquee:hover .row {
+  animation-play-state: paused;
+}
+
+.name {
+  display: flex;
+  align-items: center;
+  gap: clamp(26px, 4vw, 56px);
+  padding: 0 clamp(13px, 2vw, 28px);
+  white-space: nowrap;
+  font: 400 clamp(38px, 6vw, 84px) / 1.25 var(--font-serif);
+  color: var(--ink);
+  opacity: 0.6; /* contraste ≥ 3:1 pour du grand texte (WCAG 1.4.3) */
+  transition: opacity 0.35s, color 0.35s;
+}
+
+.name:nth-child(even) {
+  font-style: italic;
+}
+
+.name:hover {
+  opacity: 1;
+  color: var(--brand);
+}
+
+.name::after {
+  content: '';
+  width: 14px;
+  height: 14px;
+  background: var(--sage);
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.list {
+  list-style: none;
+  padding: 0;
+  margin-top: clamp(40px, 6vw, 72px);
+  margin-bottom: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(150px, 45%), 1fr));
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  overflow: hidden;
+}
+
+.list li {
+  /* Filets entre cellules, sans case vide colorée en fin de grille */
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  margin: 0 -1px -1px 0;
+}
+
+.item {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  height: 100%;
+  min-height: 96px;
+  padding: 22px 24px;
+  background: var(--bg);
+  text-decoration: none;
+  transition: background 0.35s;
+}
+
+a.item:hover {
+  background: var(--card);
+}
+
+.logo {
+  position: relative;
+  display: block;
+  width: 120px;
+  height: 48px;
+}
+
+.logo img {
+  object-fit: contain;
+  object-position: left center;
+}
+
+.brandName {
+  font: 400 clamp(24px, 2.4vw, 30px) / 1.1 var(--font-serif);
+}
+
+.desc {
+  color: var(--soft);
+  font-size: 14px;
+}
+
+.more {
+  margin-top: 6px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--brand);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .row {
+    animation: none;
+  }
+}

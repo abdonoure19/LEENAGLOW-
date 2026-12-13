@@ -22,6 +22,11 @@ export function createClient(url: string, max: number): Client {
     // Pas de requêtes préparées nommées : compatible avec les poolers
     // (PgBouncer, Neon) et avec le multiplexeur PGlite de développement.
     prepare: false,
+    // Pas de découverte des types tableaux (aucune colonne tableau dans le
+    // schéma). Sinon postgres.js ouvre une 2e connexion pendant que la 1re
+    // envoie ses requêtes en pipeline, ce que PGlite mélange (erreur
+    // « unnamed prepared statement does not exist » au build).
+    fetch_types: false,
     onnotice: () => {},
   })
   return { sql, db: drizzle(sql, { schema }) }

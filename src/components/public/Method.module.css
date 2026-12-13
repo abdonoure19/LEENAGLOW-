@@ -1,0 +1,84 @@
+.title {
+  margin-top: 16px;
+}
+
+.track {
+  position: relative;
+  margin-top: clamp(40px, 6vw, 72px);
+}
+
+.steps {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  position: relative;
+}
+
+.track::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 27px;
+  height: 1.5px;
+  background: var(--line);
+}
+
+.line {
+  position: absolute;
+  left: 0;
+  top: 27px;
+  height: 1.5px;
+  width: 100%;
+  background: var(--brand);
+  transform-origin: left;
+}
+
+.step {
+  position: relative;
+  padding-right: 20px;
+}
+
+.step i {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 1.5px solid var(--brand);
+  font: italic 400 22px var(--font-serif);
+  color: var(--brand);
+  position: relative;
+}
+
+.step h3 {
+  font-size: clamp(26px, 2.6vw, 34px);
+  margin: 22px 0 8px;
+}
+
+.step p {
+  margin: 0;
+  color: var(--soft);
+  font-size: 15px;
+}
+
+@media (max-width: 860px) {
+  .steps {
+    grid-template-columns: 1fr 1fr;
+    gap: 36px 0;
+  }
+
+  .track::before,
+  .line {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .steps {
+    grid-template-columns: 1fr;
+  }
+}

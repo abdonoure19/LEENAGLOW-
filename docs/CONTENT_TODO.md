@@ -20,8 +20,15 @@ Rien de cette liste n'est inventé dans le site. Tant qu'un élément n'est pas 
 ## Textes repris du prototype, à valider avant la mise en ligne
 - [ ] Accroche : « Du contenu beauté honnête qui donne envie d'acheter. »
 - [ ] Mention « Disponible pour collaborations » (modifiable dans les paramètres).
-- [ ] Services : « Script inclus », « Sous-titres », « en darija ou en français », « Accroche en 3 secondes ».
-- [ ] Méthode : « une série de retouches incluse ».
-- [ ] FAQ : délais (« quelques jours après réception »), envoi du produit, langues, droits publicitaires.
+- [ ] Services : « Script inclus », « Sous-titres », « en darija ou en français », « Accroche en 3 secondes ». **Retirés du site en attendant** ; tags neutres affichés à la place.
+- [ ] Méthode : « une série de retouches incluse ». **Retiré** ; texte actuel : « selon ce qui a été convenu ».
+- [ ] FAQ : délais, envoi du produit, langues, droits publicitaires. **Réponses actuelles volontairement sans délai ni condition** (`src/content/home.ts`).
 - [ ] Argument « Créatrice et maman » (information personnelle, cahier §2.2).
 - [ ] Faut-il mentionner « Professeure d'anglais » et « Only honest reviews » (positionnement, cahier §2.2) ?
+
+## Nouveaux textes rédigés en Phase 2, à valider
+Tous dans `src/content/home.ts` :
+- [ ] Section « À propos » : titre « Une créatrice qui teste avant de parler. », deux paragraphes de présentation, trois piliers (Avis honnêtes, Public algérien, Prêt à publier).
+- [ ] Titres de sections : « Une communauté qui regarde jusqu'au bout. », « Elles m'ont confié leurs produits. », « Des vidéos qui arrêtent le scroll. », etc.
+- [ ] Message affiché quand le portfolio est vide.
+- [ ] Les cinq réponses de la FAQ.

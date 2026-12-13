@@ -55,3 +55,32 @@ Aucune requête vers Google côté visiteur (vie privée, performance, CSP `font
 
 **D13 — Fichier SVG du logo non fourni.**
 La reconstitution du prototype est isolée dans `src/components/ui/Logo.tsx` : il suffira de remplacer ce seul fichier.
+
+## Phase 2
+
+**D14 — Section « À propos » sans photo.**
+Aucun portrait n'a été fourni : composition typographique (devise « Only honest reviews. », trois piliers). Aucune image générée, aucun portrait de substitution. « Créatrice et maman » et « Professeure d'anglais » ne sont pas affichés tant que Leena ne l'a pas validé.
+
+**D15 — Textes non validés neutralisés.**
+Les promesses du prototype non confirmées (« Script inclus », « Sous-titres », langues, « retouches incluses », délais de la FAQ) ont été retirées ou reformulées sans engagement. Textes centralisés dans `src/content/home.ts`.
+
+**D16 — Portfolio vide = état vide honnête.**
+Aucun contenu n'est publié en base : la section affiche « Les réalisations arrivent bientôt ici » avec les liens réels Instagram et TikTok. Les filtres n'apparaissent que s'il existe au moins deux catégories. Cartes sans miniature : visuel illustratif + badge « Visuel provisoire ». Aucune fausse interface Instagram.
+
+**D17 — Pas de liens vers `/collaborations/<slug>` avant la Phase 3.**
+Évite des liens cassés. Les composants acceptent déjà le lien (`hrefFor`, `brandHref`).
+
+**D18 — Pannes de base : dégradation par section.**
+Les lectures publiques passent par `readOr()` : si la base est indisponible et qu'aucune version n'est en cache, la section concernée affiche un repli au lieu de faire échouer la page. Pendant le build, l'erreur est relancée : on ne publie jamais une page générée sans données.
+
+**D19 — `fetch_types: false` pour postgres.js.**
+Sans cela, postgres.js ouvre une seconde connexion pour découvrir les types tableaux pendant que la première envoie ses requêtes en pipeline ; PGlite mélange les deux (erreur « unnamed prepared statement does not exist » au build). Le schéma n'a aucune colonne tableau : l'option est sans effet fonctionnel, et économise un aller-retour en production.
+
+**D20 — Couleur de texte secondaire assombrie.**
+`--soft` passe de `#5e6c62` (prototype) à `#4f5c53` : le contraste sur le beige sable était de ~4,1:1, sous le seuil AA (4,5:1). Les noms défilants des marques passent de 38 % à 60 % d'opacité (≥ 3:1 pour du grand texte). Écart visuel minime.
+
+**D21 — Animations.**
+GSAP est chargé à la demande, uniquement côté client ; le contenu est visible sans JavaScript (états initiaux posés par le script), tout est annulé si « mouvement réduit » est demandé. `lagSmoothing(0)` : sur un appareil lent, l'introduction ne s'étire pas. Pas de loader.
+
+**D22 — Tests de bout en bout isolés.**
+Playwright utilise Edge déjà installé (aucun téléchargement), une base PGlite éphémère en mémoire (port 5434) et un build séparé (`.next-e2e`). Les données « TEST … » (`scripts/e2e-fixtures.ts`) ne peuvent s'insérer que dans cette base : le script refuse toute autre adresse.

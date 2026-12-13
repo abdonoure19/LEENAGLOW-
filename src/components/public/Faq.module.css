@@ -1,0 +1,80 @@
+.faq {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(24px, 5vw, 80px);
+}
+
+.title {
+  margin-top: 16px;
+}
+
+.item {
+  border-bottom: 1px solid var(--line);
+}
+
+.item summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 24px 0;
+  min-height: 44px;
+}
+
+.item summary::-webkit-details-marker {
+  display: none;
+}
+
+.item h3 {
+  font: 400 clamp(22px, 2.2vw, 28px) / 1.2 var(--font-serif);
+  margin: 0;
+}
+
+.item summary i {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  position: relative;
+  transition: background 0.3s;
+}
+
+.item summary i::before,
+.item summary i::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 14px;
+  height: 1.5px;
+  margin: -0.75px 0 0 -7px;
+  background: var(--ink);
+}
+
+.item summary i::after {
+  transform: rotate(90deg);
+  transition: transform 0.4s;
+}
+
+.item[open] summary i {
+  background: var(--bg2);
+}
+
+.item[open] summary i::after {
+  transform: none;
+}
+
+.item p {
+  margin: 0 0 24px;
+  color: var(--soft);
+  max-width: 60ch;
+}
+
+@media (max-width: 860px) {
+  .faq {
+    grid-template-columns: 1fr;
+  }
+}

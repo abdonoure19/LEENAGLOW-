@@ -27,7 +27,7 @@
   --bg2: var(--sand);
   --card: var(--off);
   --ink: var(--ink-dark);
-  --soft: #5e6c62;
+  --soft: #4f5c53; /* prototype : #5e6c62, assombri pour un contraste AA (≥ 4,5:1) sur le beige sable */
   --line: #d9cab1;
   --brand: var(--deep);
 

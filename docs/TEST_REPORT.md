@@ -65,3 +65,39 @@ Détail des 87 tests :
 - Tests Playwright de bout en bout et audit d'accessibilité axe : Phase 2.
 - Revalidation du cache après une modification dans le dashboard : Phase 5 (le dashboard n'existe pas encore).
 - Comportement avec un PostgreSQL managé (Neon) : Phase 7, après accord pour créer les comptes.
+
+## Phase 2 — Site public (13/12/2026)
+
+### Vérifications automatisées
+| Commande | Résultat |
+|---|---|
+| `npm run typecheck` | ✅ 0 erreur |
+| `npm run lint` | ✅ 0 erreur, 0 avertissement |
+| `npm test` (Vitest) | ✅ 106/106 tests, 8 fichiers (19 nouveaux : `brief.test.ts`, `public-queries.test.ts`) |
+| `npm run test:e2e` (Playwright, Edge) | ✅ 34 réussis, 12 ignorés volontairement (tests réservés au desktop ou au mobile), 0 échec |
+| `next build` | ✅ `/` statique, revalidation 1 h, expiration 1 j |
+| `npm audit --omit=dev` | ✅ 0 vulnérabilité |
+| Recherche de `postgres://`, `DATABASE_URL`, email dans `.next/static` | ✅ aucune occurrence |
+
+Couverture des tests nouveaux :
+- **Brief** : marque obligatoire (même remplie d'espaces), au moins un type, date passée ou mal formée refusée, valeurs hors liste refusées, bornes de quantité et de message, format exact du message, encodage des liens WhatsApp et mailto, date du jour à l'heure d'Alger.
+- **Requêtes publiques** (base PostgreSQL réelle en mémoire) : marques actives uniquement et dans l'ordre défini ; portfolio limité aux contenus publiés, cochés « général », de marques actives ; un contenu réapparaît quand sa marque est réactivée.
+- **Bout en bout** (build de production + base éphémère avec données de test) : chargement sans erreur console, en-têtes de sécurité, chiffres et date issus de la base, marque désactivée absente, ancres internes toutes présentes, lien d'évitement au clavier, portfolio (brouillon et marque désactivée absents, liens `_blank` + `noopener noreferrer`, badge « Visuel provisoire »), filtres par catégorie, brief incomplet bloqué (message, `aria-invalid`, focus, aucun onglet ouvert), brief complet → lien WhatsApp encodé et ouverture, menu mobile (ouverture, `inert`, focus, Échap, retour du focus, fermeture au clic sur un lien), absence de débordement horizontal, axe-core WCAG 2.2 AA sans violation critique ni sérieuse en clair et en sombre, contenu entièrement visible en « mouvement réduit », captures pleine page à 1440 / 1280 / 768 / 390 / 360 px en clair et en sombre (régénérées dans `test-results/` à chaque exécution).
+
+### Problèmes trouvés par les tests et corrigés
+- Build en échec avec la base PGlite (« unnamed prepared statement does not exist ») → `fetch_types: false` (D19).
+- Débordement horizontal de 14 px (768 px) à 374 px (390 px) : texte pour lecteurs d'écran des cartes du portfolio sorti du rail → carte et rail positionnés.
+- Fond du hero en `inset: 0 -50vw` : élargissait la fenêtre mobile à 563 px et masquait le bouton du menu → section pleine largeur + grille intérieure.
+- Contraste insuffisant (axe) : texte secondaire sur beige sable et noms défilants des marques → D20.
+- Pied de page collé au bord de l'écran sur mobile → marges latérales.
+- Grille des marques : case vide colorée en fin de grille ; une seule colonne très haute sur mobile → corrigé.
+- Section active du menu figée sur une section précédente → toutes les sections sont observées.
+
+### Vérification visuelle (navigateur intégré + captures Playwright)
+Desktop 1440 px clair : hero, à propos, audience, services, unboxing épinglé (boîte qui s'ouvre au scroll), portfolio vide, marques, méthode, brief, FAQ, contact. Mobile 375 px : menu plein écran, aucune barre de défilement horizontale. Captures 1440 sombre et 360 clair relues.
+
+### Non testé à ce stade
+- Appareils réels (iOS Safari, Android) et lecteurs d'écran réels (NVDA, VoiceOver) : seulement émulation et axe-core.
+- Lighthouse / Core Web Vitals mesurés : prévu en Phase 6.
+- Firefox et Safari : Playwright n'a tourné que sur Edge (Chromium).
+- Modification d'une valeur en base puis affichage après revalidation : nécessite l'invalidation par étiquette déclenchée par le dashboard (Phase 5) ; d'ici là, le filet de sécurité est la revalidation horaire.

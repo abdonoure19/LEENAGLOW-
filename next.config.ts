@@ -37,6 +37,9 @@ const securityHeaders = [
 ]
 
 const nextConfig: NextConfig = {
+  // Les tests de bout en bout construisent dans un dossier séparé (.next-e2e)
+  // pour ne jamais mélanger leurs données de test avec le build local.
+  distDir: process.env.NEXT_DIST_DIR || '.next',
   cacheComponents: true,
   partialPrefetching: true,
   poweredByHeader: false,

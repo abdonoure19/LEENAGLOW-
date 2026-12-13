@@ -1,0 +1,146 @@
+.footer {
+  background: var(--deep);
+  color: var(--beige);
+  padding: clamp(72px, 9vw, 130px) var(--gutter) 28px;
+  overflow: hidden;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: clamp(30px, 5vw, 80px);
+  align-items: end;
+}
+
+.kick {
+  color: var(--sage);
+}
+
+.title {
+  color: var(--off);
+  margin-top: 16px;
+}
+
+.title em {
+  color: var(--sage);
+}
+
+.lead {
+  color: #c3d3c5;
+  margin-top: 20px;
+}
+
+.channels {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.channels li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 0;
+  border-bottom: 1px solid #ffffff1f;
+}
+
+.icon {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--sage);
+  color: var(--night);
+  display: grid;
+  place-items: center;
+}
+
+.icon svg {
+  width: 21px;
+  height: 21px;
+}
+
+.channels div {
+  flex: 1;
+  min-width: 0;
+}
+
+.channels small {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #a9bcab;
+}
+
+.channels a {
+  color: var(--off);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 17px;
+  overflow-wrap: anywhere;
+}
+
+.channels a:hover {
+  text-decoration: underline;
+}
+
+.copy {
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: var(--radius-pill);
+  border: 1px solid #ffffff44;
+  background: transparent;
+  color: var(--beige);
+  font: 700 13px var(--font-sans);
+  cursor: pointer;
+}
+
+.copy:hover {
+  background: var(--beige);
+  color: var(--deep);
+}
+
+.giant {
+  font: 400 clamp(80px, 19vw, 300px) / 0.8 var(--font-serif);
+  letter-spacing: -0.04em;
+  margin: clamp(50px, 8vw, 110px) 0 18px;
+  color: var(--beige);
+  white-space: nowrap;
+}
+
+.giant i {
+  color: var(--sage);
+}
+
+.bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+  color: #a9bcab;
+  border-top: 1px solid #ffffff1f;
+  padding-top: 20px;
+  padding-right: 84px; /* place du bouton WhatsApp flottant */
+}
+
+.bottom a {
+  color: #c9d8c9;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+@media (max-width: 860px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Espace pour le bouton WhatsApp flottant */
+@media (max-width: 600px) {
+  .bottom {
+    padding-right: 0;
+    padding-bottom: 72px;
+  }
+}
