@@ -58,14 +58,14 @@
 
 | Fonctionnalité | Exigence du cahier | Prototype existant | Statut | Action |
 |---|---|---|---|---|
-| Page de connexion | §7.2 | — | ❌ | `/admin/login`, sans lien d'inscription. |
-| Mot de passe haché | §7.2 | — | ❌ | Better Auth (scrypt). |
-| Session sécurisée + déconnexion | §7.2 | — | ❌ | Better Auth : session en base, cookie `HttpOnly`, `Secure`, `SameSite=Lax`, expiration. |
-| Protection serveur de chaque opération | §7.2, §14.4 | — | ❌ | Vérification de session dans chaque Server Action / route ; `proxy.ts` en première barrière. |
-| Limitation des tentatives de connexion | Bonne pratique | — | ❌ | Limitation de débit intégrée à Better Auth. |
-| Création du premier admin | §7.2 : procédure sécurisée documentée | — | ❌ | Script CLI `npm run admin:create` (mot de passe saisi, jamais stocké en clair). |
-| Navigation du dashboard | §7.3 : 7 entrées | — | ❌ | Barre latérale desktop, barre/menu mobile. |
-| Vue d'ensemble | §7.4 : 7 indicateurs + 4 raccourcis | — | ❌ | Requêtes en base. |
+| Page de connexion | §7.2 | — | ✅ Phase 4 | `/admin/login`, sans lien d'inscription. |
+| Mot de passe haché | §7.2 | — | ✅ Phase 4 | Better Auth (scrypt). |
+| Session sécurisée + déconnexion | §7.2 | — | ✅ Phase 4 | Better Auth : session en base, cookie `HttpOnly`, `Secure` (prod HTTPS), `SameSite=Lax`, expiration 7 j / renouvellement 24 h. |
+| Protection serveur de chaque opération | §7.2, §14.4 | — | ✅ Phase 4 | `requireAdmin()` dans layout, page, couche `admin.ts` ; `proxy.ts` en confort uniquement. |
+| Limitation des tentatives de connexion | Bonne pratique | — | ✅ Phase 4 | 5 tentatives/min/IP persistées en base (`rate_limit`), sans confiance aux en-têtes falsifiables. |
+| Création du premier admin | §7.2 : procédure sécurisée documentée | — | ✅ Phase 4 | Scripts CLI `npm run admin:create` et `npm run admin:reset-password` (saisie masquée, ≥ 12 car.). |
+| Navigation du dashboard | §7.3 : 7 entrées | — | ✅ Phase 4 | Barre latérale desktop, tiroir mobile accessible (`AdminShell`). |
+| Vue d'ensemble | §7.4 : 7 indicateurs + 4 raccourcis | — | ✅ Phase 4 | Requêtes `getAdminOverview()` protégées par `requireAdmin()`. |
 | Statistiques | §7.5 : 5 champs, validation, confirmation, erreurs, historique simple | — | ❌ | Formulaire + Zod + table `statistics_history`. |
 | Marques — CRUD | §7.6 | — | ❌ | Liste, création, édition, activation, réordonnancement, suppression confirmée avec bilan des contenus liés. |
 | Slug unique | §7.6 | — | ❌ | Généré depuis le nom, modifiable, contrainte unique, translittération des accents. |

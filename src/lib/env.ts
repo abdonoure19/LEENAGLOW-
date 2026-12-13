@@ -19,10 +19,26 @@ const schema = z
       .url({ protocol: /^https?$/, error: 'SITE_URL doit être une URL http(s) valide.' })
       .transform((v) => v.replace(/\/+$/, ''))
       .optional(),
+    BETTER_AUTH_SECRET: z
+      .string()
+      .min(32, 'BETTER_AUTH_SECRET doit contenir au moins 32 caractères.')
+      .optional(),
+    RATE_LIMIT_IP_HEADER: z
+      .string()
+      .regex(/^[a-z0-9-]+$/i, 'RATE_LIMIT_IP_HEADER invalide.')
+      .optional(),
+    TRUSTED_PROXY_IPS: z.string().optional(),
   })
   .superRefine((env, ctx) => {
     if (env.NODE_ENV === 'production' && !env.SITE_URL) {
       ctx.addIssue({ code: 'custom', path: ['SITE_URL'], message: 'SITE_URL est obligatoire en production.' })
+    }
+    if (env.NODE_ENV === 'production' && !env.BETTER_AUTH_SECRET) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['BETTER_AUTH_SECRET'],
+        message: 'BETTER_AUTH_SECRET est obligatoire en production (32 caractères minimum).',
+      })
     }
   })
 

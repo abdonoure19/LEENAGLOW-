@@ -1,8 +1,10 @@
 // Lancé par pglite-server (playwright.config.ts) : prépare la base e2e,
 // construit l'application dans .next-e2e puis la sert sur le port demandé.
 import { execSync, spawn } from 'node:child_process'
+import { randomBytes } from 'node:crypto'
 
 const port = process.argv[2] ?? '3100'
+process.env.BETTER_AUTH_SECRET ??= randomBytes(32).toString('hex')
 const run = (cmd) => execSync(cmd, { stdio: 'inherit', shell: true })
 
 run('npm run e2e:prepare')

@@ -60,7 +60,9 @@ Les couches 3 **et** 4 sont obligatoires toutes les deux : une erreur dans l'une
 
 **API privées** : aucune route `/api/admin/*` n'est prévue (les Server Actions la remplacent). Si l'une devient nécessaire (ex. upload), elle suit exactement les mêmes règles : `requireAdmin()` en première ligne, Zod, réponse minimale, `Cache-Control: no-store`.
 
-**Routes d'authentification** (`/api/auth/*`, gérées par Better Auth) : limitation de débit sur la connexion (stockage **en base** pour rester efficace sur un hébergement à plusieurs instances), message d'erreur générique (« Email ou mot de passe incorrect »), aucune indication sur l'existence du compte.
+**Routes d'authentification** (`/api/auth/*`, gérées par Better Auth) : limitation de débit sur la connexion (5 tentatives/min/IP, stockage **en base** dans `rate_limit`), message d'erreur générique (« Email ou mot de passe incorrect. »), aucune indication sur l'existence du compte.
+
+**Stratégie de détection d'IP (anti-falsification)** : `resolveIpConfig()` dans `src/lib/auth/core.ts` désactive la lecture de `X-Forwarded-For` par défaut (`ipAddressHeaders: []`). En production, seul l'en-tête explicitement injecté par l'infrastructure (`RATE_LIMIT_IP_HEADER`, ex. `x-real-ip` ou `cf-connecting-ip`, complété si besoin par `TRUSTED_PROXY_IPS`) est lu ; en développement et en test, aucun en-tête client n'est accepté. Un attaquant ne peut donc pas contourner le quota en forgeant `X-Forwarded-For`.
 
 **Opérations de base de données** :
 - les fonctions d'écriture n'existent que dans `src/lib/db/queries/admin.ts` (`server-only`), chacune protégée par `requireAdmin()` ;

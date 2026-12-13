@@ -6,7 +6,7 @@ Site vitrine UGC beauté de Leena, avec pages de collaborations par marque et da
 - Prototype visuel d'origine (non modifié) : [`LeenaGlow UGC.zip`](LeenaGlow%20UGC.zip), extrait dans [reference/prototype-html/](reference/prototype-html/)
 - Documentation : [docs/](docs/) — audit, matrice, architecture, plan, décisions, tests, contenus à valider
 
-**État : Phases 1 à 3 réalisées** (fondations, site public, pages de collaboration ; Phase 3 en attente de validation). Le dashboard `/admin` arrive en Phase 4. Rien n'est déployé.
+**État : Phases 1 à 4 réalisées** (fondations, site public, pages de collaboration, authentification et socle du dashboard `/admin`). La Phase 5 (CRUD statistiques, marques, contenus, médias, paramètres) reste à faire. Rien n'est déployé.
 
 ## Stack
 
@@ -65,7 +65,9 @@ Les données de développement sont dans `./.data/pglite` (ignoré par git). Pou
 | `npm run db:migrate` | Applique les migrations |
 | `npm run db:seed` | Données initiales du cahier (idempotent : ne recrée rien, n'écrase rien) |
 | `npm run db:setup` | `db:migrate` puis `db:seed` |
-| `npm run test:e2e` | Tests de bout en bout Playwright + axe (Edge installé requis ; base éphémère et build `.next-e2e` séparés, ~4 min) |
+| `npm run admin:create` | Crée un compte administrateur dans le terminal (mot de passe masqué, ≥ 12 caractères) |
+| `npm run admin:reset-password` | Réinitialise le mot de passe d'un compte et révoque ses sessions actives |
+| `npm run test:e2e` | Tests de bout en bout Playwright + axe (Edge installé requis ; base éphémère et build `.next-e2e` séparés, ~3-4 min) |
 
 ## Variables d'environnement
 

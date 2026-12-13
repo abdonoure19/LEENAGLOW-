@@ -1,7 +1,10 @@
 import 'dotenv/config'
+import { randomUUID } from 'node:crypto'
+import { hashPassword } from 'better-auth/crypto'
 import { eq } from 'drizzle-orm'
+import { createAdminUser } from '../src/lib/auth/admin-users'
 import { closeDb, getDb } from '../src/lib/db/client'
-import { brands, portfolioItems } from '../src/lib/db/schema'
+import { account, brands, portfolioItems, user } from '../src/lib/db/schema'
 
 /*
  * Données de TEST pour les tests de bout en bout uniquement.
@@ -60,6 +63,34 @@ async function main() {
     { ...onlyBrand, title: 'TEST Unboxing colis', platform: 'instagram', contentType: 'unboxing', externalUrl: 'https://www.instagram.com/reel/e2e-unboxing/', displayOrder: 5 },
     { ...onlyBrand, title: 'TEST Brouillon marque', platform: 'instagram', contentType: 'instagram_reel', isPublished: false, externalUrl: 'https://www.instagram.com/reel/e2e-draft-2/' },
   ])
+
+  const adminPassword = process.env.E2E_ADMIN_PASSWORD
+  const userPassword = process.env.E2E_USER_PASSWORD
+  if (adminPassword) {
+    await createAdminUser(db, {
+      email: 'e2e-admin@leenaglow.test',
+      name: 'TEST Admin',
+      password: adminPassword,
+    })
+  }
+  if (userPassword) {
+    const userId = randomUUID()
+    const passwordHash = await hashPassword(userPassword)
+    await db.insert(user).values({
+      id: userId,
+      email: 'e2e-user@leenaglow.test',
+      name: 'TEST Standard User',
+      emailVerified: true,
+      role: 'user',
+    })
+    await db.insert(account).values({
+      id: randomUUID(),
+      accountId: userId,
+      providerId: 'credential',
+      userId,
+      password: passwordHash,
+    })
+  }
   console.log('Données de test e2e insérées.')
 }
 

@@ -19,11 +19,14 @@
     "db:migrate": "tsx scripts/migrate.ts",
     "db:seed": "tsx scripts/seed.ts",
     "db:setup": "npm run db:migrate && npm run db:seed",
+    "admin:create": "tsx scripts/create-admin.ts",
+    "admin:reset-password": "tsx scripts/reset-admin-password.ts",
     "check": "npm run typecheck && npm run lint && npm run test",
     "e2e:prepare": "tsx scripts/migrate.ts && tsx scripts/seed.ts && tsx scripts/e2e-fixtures.ts",
     "test:e2e": "playwright test"
   },
   "dependencies": {
+    "better-auth": "1.7.30",
     "drizzle-orm": "^0.45.4",
     "gsap": "^3.15.1",
     "next": "^16.5.1",

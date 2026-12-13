@@ -161,3 +161,22 @@ Captures `docs/captures/phase-3/` : 10 fichiers relus (liste, page complète, pa
 |---|---|
 | `npm run check` | ✅ tsc 0 erreur, eslint 0 erreur, Vitest 121/121 |
 | `npm run test:e2e` | ✅ 88 réussis, 22 ignorés volontairement, 0 échec |
+
+## Phase 4 — Authentification et socle du dashboard (14/12/2026)
+
+### Vérifications automatisées
+| Commande | Résultat |
+|---|---|
+| `npm run check` | ✅ `tsc --noEmit` 0 erreur · `eslint .` 0 erreur, 0 avertissement · Vitest **136/136 tests, 11 fichiers** (15 nouveaux : `guard.test.ts`, `auth.test.ts`, 1 dans `env.test.ts`) |
+| `npm run test:e2e` (Playwright, Edge, base éphémère) | ✅ **101 réussis, 25 ignorés volontairement, 0 échec** (Phases 2, 3 et 4) |
+| `E2E_DISABLE_ADMIN_PROXY=1 npx playwright test tests/e2e/admin-no-proxy.spec.ts` | ✅ **2/2 réussis** (desktop + mobile) : `/admin` inaccessible et sans fuite de données même sans proxy |
+| Recherche de secrets dans `.next-e2e/static` | ✅ Aucune valeur de `BETTER_AUTH_SECRET`, `postgres://`, `DATABASE_URL` ni email de test |
+| `npm audit --omit=dev` | ✅ 0 vulnérabilité sur les dépendances de production (4 avis `moderate` préexistants sur `esbuild` via `drizzle-kit` en dev) |
+
+### Couverture Phase 4
+- **Unitaires (`guard.test.ts`, `env.test.ts`)** : `resolveAdminSession` et `requireAdmin()` refusent session absente, session expirée et rôle non-admin (`FORBIDDEN`), acceptent `admin` ; `requireAdminOrRedirect()` redirige vers `/admin/login` ; `BETTER_AUTH_SECRET` (≥ 32 car.) exigé en production.
+- **Intégration (`auth.test.ts`, PGlite + migrations `0000` & `0001`)** : création d'admin avec mot de passe haché scrypt (jamais en clair), rejet `< 12` caractères et doublons, réinitialisation avec révocation des sessions, inscription publique désactivée (`disableSignUp: true`), `getAdminOverview()` refusée (`UnauthorizedError`) sans session.
+- **Bout en bout (`admin.spec.ts`, `admin-no-proxy.spec.ts`)** : redirection anonyme et cookie forgé, refus de `POST /api/auth/sign-up/email`, refus d'un compte sans rôle `admin`, connexion admin + vue d'ensemble §7.4 (7 indicateurs depuis la base + 4 raccourcis) + déconnexion + retour arrière bloqué, en-têtes `noindex` / `no-store`, absence de `/admin` dans `sitemap.xml` et présence dans `robots.txt`, axe-core WCAG 2.2 AA sans violation critique ni sérieuse, message d'erreur générique identique (email inconnu / mauvais mot de passe), blocage HTTP 429 à la 6ᵉ tentative malgré `X-Forwarded-For` falsifiés, et test sans proxy (`E2E_DISABLE_ADMIN_PROXY=1`).
+
+### Captures générées
+`test-results/admin-login-1440.png`, `test-results/admin-overview-1440.png`, `test-results/admin-overview-mobile.png`.

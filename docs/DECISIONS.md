@@ -102,3 +102,14 @@ Sans logo fourni, l'identité de la marque est une composition purement typograp
 **D27 — Pas de routes `GET /api/public/*` pour l'instant.**
 Prévues dans le plan, elles n'ont aucun consommateur : les pages lisent la base côté serveur. Les créer maintenant ajouterait une surface d'attaque et du code non utilisé. À ajouter si une application ou une intégration en a besoin.
 
+## Phase 4
+
+**D28 — Validation des choix d'authentification (D-1 à D-7 de `PHASE_4_READINESS.md`).** ✔
+`better-auth@1.7.30` (`telemetry: { enabled: false }`), rôle explicite `admin` vérifié par `requireAdmin()` (`server-only`, `React.cache`), mot de passe de 12 caractères minimum, session de 7 jours renouvelée quotidiennement à l'usage, inscription publique désactivée (`disableSignUp: true`), connexion sur `/admin/login`, création du compte via `npm run admin:create` et réinitialisation via `npm run admin:reset-password` (sans mot de passe par défaut dans le dépôt).
+
+**D29 — Détection d'adresse IP pour la limitation de débit (`rateLimit`).**
+Better Auth lit par défaut `X-Forwarded-For`, ce qui permettrait à un client de falsifier son IP en l'absence d'un proxy inverse qui écrase l'en-tête. Désormais, `ipAddressHeaders` est vide (`[]`) en développement/test (repli sur `127.0.0.1`, vérifié par test E2E avec `X-Forwarded-For` falsifié) et n'utilise en production que `RATE_LIMIT_IP_HEADER` (et `TRUSTED_PROXY_IPS` optionnel) lorsqu'ils sont explicitement configurés ; sans en-tête de confiance, Better Auth bascule vers un seau partagé (`no-trusted-ip`).
+
+**D30 — Déconnexion avec rafraîchissement du routeur (`router.push` + `router.refresh`).**
+À la déconnexion, `LogoutButton` appelle `authClient.signOut()` (suppression de la session en base et effacement du cookie), puis navigue vers `/admin/login` avec `router.push('/admin/login')` suivi de `router.refresh()` afin de conserver une entrée d'historique cohérente et d'invalider le cache routeur côté client.
+

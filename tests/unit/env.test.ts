@@ -19,7 +19,22 @@ describe('parseEnv', () => {
     expect(() => parseEnv({ DATABASE_URL: 'mysql://x' })).toThrow(/postgres/)
   })
   it('exige SITE_URL en production', () => {
-    expect(() => parseEnv({ ...base, NODE_ENV: 'production' })).toThrow(/SITE_URL/)
+    expect(() =>
+      parseEnv({ ...base, NODE_ENV: 'production', BETTER_AUTH_SECRET: 'a'.repeat(32) }),
+    ).toThrow(/SITE_URL/)
+  })
+  it('exige BETTER_AUTH_SECRET (32 caractères min) en production', () => {
+    expect(() => parseEnv({ ...base, NODE_ENV: 'production', SITE_URL: 'https://leenaglow.com' })).toThrow(
+      /BETTER_AUTH_SECRET/,
+    )
+    expect(() =>
+      parseEnv({
+        ...base,
+        NODE_ENV: 'production',
+        SITE_URL: 'https://leenaglow.com',
+        BETTER_AUTH_SECRET: 'trop-court',
+      }),
+    ).toThrow(/BETTER_AUTH_SECRET/)
   })
   it("n'affiche jamais la valeur d'une variable dans l'erreur", () => {
     try {

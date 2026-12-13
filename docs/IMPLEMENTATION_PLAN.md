@@ -48,7 +48,7 @@ Tout le développement se fait **en local** (base PGlite locale + stockage local
 | Tests | Intégration : une marque désactivée renvoie 404 ; un contenu brouillon n'apparaît pas ; sections vides absentes. Playwright : parcours accueil → marque → contenu (lien externe correct, `rel="noopener noreferrer"`) → retour ; métadonnées `og:title` propres à chaque marque présentes dans le HTML brut |
 | Validation | Les 10 pages existent sans avoir été codées une par une |
 
-## Phase 4 — Authentification et socle du dashboard
+## Phase 4 — Authentification et socle du dashboard — ✅ TERMINÉE le 14/12/2026
 
 **Objectif** : un `/admin` inaccessible sans connexion, avec une connexion robuste.
 

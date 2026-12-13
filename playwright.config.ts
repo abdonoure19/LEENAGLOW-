@@ -1,6 +1,10 @@
+import { randomBytes } from 'node:crypto'
 import { defineConfig, devices } from '@playwright/test'
 
 const PORT = 3100
+const e2eAdminPassword = (process.env.E2E_ADMIN_PASSWORD ??= randomBytes(18).toString('base64url'))
+const e2eUserPassword = (process.env.E2E_USER_PASSWORD ??= randomBytes(18).toString('base64url'))
+const e2eAuthSecret = (process.env.BETTER_AUTH_SECRET ??= randomBytes(32).toString('hex'))
 
 /*
  * Tests de bout en bout sur un build de production, avec une base PGlite
@@ -32,7 +36,15 @@ export default defineConfig({
     url: `http://127.0.0.1:${PORT}/api/health`,
     timeout: 300_000,
     reuseExistingServer: false,
-    env: { NEXT_DIST_DIR: '.next-e2e', E2E_FIXTURES: '1', SITE_URL: `http://127.0.0.1:${PORT}` },
+    env: {
+      NEXT_DIST_DIR: '.next-e2e',
+      E2E_FIXTURES: '1',
+      SITE_URL: `http://127.0.0.1:${PORT}`,
+      BETTER_AUTH_SECRET: e2eAuthSecret,
+      E2E_ADMIN_PASSWORD: e2eAdminPassword,
+      E2E_USER_PASSWORD: e2eUserPassword,
+      ...(process.env.E2E_DISABLE_ADMIN_PROXY ? { E2E_DISABLE_ADMIN_PROXY: process.env.E2E_DISABLE_ADMIN_PROXY } : {}),
+    },
     stdout: 'pipe',
   },
 })
