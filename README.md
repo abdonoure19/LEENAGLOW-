@@ -6,7 +6,7 @@ Site vitrine UGC beauté de Leena, avec pages de collaborations par marque et da
 - Prototype visuel d'origine (non modifié) : [`LeenaGlow UGC.zip`](LeenaGlow%20UGC.zip), extrait dans [reference/prototype-html/](reference/prototype-html/)
 - Documentation : [docs/](docs/) — audit, matrice, architecture, plan, décisions, tests, contenus à valider
 
-**État : Phase 1 (fondations) terminée.** La page d'accueil actuelle est une page technique provisoire, non indexée.
+**État : Phases 1 à 3 réalisées** (fondations, site public, pages de collaboration ; Phase 3 en attente de validation). Le dashboard `/admin` arrive en Phase 4. Rien n'est déployé.
 
 ## Stack
 
@@ -65,7 +65,7 @@ Les données de développement sont dans `./.data/pglite` (ignoré par git). Pou
 | `npm run db:migrate` | Applique les migrations |
 | `npm run db:seed` | Données initiales du cahier (idempotent : ne recrée rien, n'écrase rien) |
 | `npm run db:setup` | `db:migrate` puis `db:seed` |
-| `npm run test:e2e` | Tests de bout en bout Playwright + axe (Edge installé requis ; base éphémère et build `.next-e2e` séparés, ~2 min) |
+| `npm run test:e2e` | Tests de bout en bout Playwright + axe (Edge installé requis ; base éphémère et build `.next-e2e` séparés, ~4 min) |
 
 ## Variables d'environnement
 
@@ -74,15 +74,17 @@ Voir [.env.example](.env.example). Elles sont validées au démarrage ([src/lib/
 ## Organisation
 
 ```
-src/app/(public)/    page d'accueil et cadre public (navigation, contact, WhatsApp)
-src/app/             erreurs, /api/health
-src/components/public/  sections du site (une par fichier + module CSS)
+src/app/(public)/    accueil, /collaborations, /collaborations/[slug] (+ image de partage), cadre public
+src/app/             erreurs, /api/health, sitemap.xml, robots.txt
+src/proxy.ts         vrai 404 pour les marques inconnues ou inactives
+src/components/public/  sections du site (une par fichier + module CSS) ; collaborations/ : pages marque
 src/components/ui/   composants partagés (Logo provisoire)
 src/content/         textes éditoriaux de l'accueil (à faire valider)
 src/lib/db/          schéma, client, seed, requêtes publiques
 src/lib/validation/  schémas Zod (statistiques, marques, contenus, paramètres)
 src/lib/             env, erreurs, format, slug, domaine, cache
 src/styles/          tokens et styles globaux repris du prototype
+assets/fonts/        polices (OFL) des images de partage
 drizzle/             migrations SQL versionnées
 scripts/             migrate, seed, données et serveur e2e
 tests/               unit/, integration/, e2e/

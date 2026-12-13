@@ -101,3 +101,47 @@ Desktop 1440 px clair : hero, à propos, audience, services, unboxing épinglé 
 - Lighthouse / Core Web Vitals mesurés : prévu en Phase 6.
 - Firefox et Safari : Playwright n'a tourné que sur Edge (Chromium).
 - Modification d'une valeur en base puis affichage après revalidation : nécessite l'invalidation par étiquette déclenchée par le dashboard (Phase 5) ; d'ici là, le filet de sécurité est la revalidation horaire.
+
+## Phase 3 — Pages de collaboration (14/12/2026)
+
+### Vérifications automatisées
+| Commande | Résultat |
+|---|---|
+| `npm run typecheck` | ✅ 0 erreur |
+| `npm run lint` | ✅ 0 erreur, 0 avertissement |
+| `npm test` (Vitest) | ✅ 121/121 tests, 9 fichiers (15 nouveaux : `collaborations.test.ts`, 4 dans `public-queries.test.ts`) |
+| `npm run test:e2e` (Playwright, Edge) | ✅ 88 réussis, 22 ignorés volontairement (captures faites seulement depuis le projet desktop), 0 échec — dont 64 tests dans `collaborations.spec.ts` (desktop + mobile) |
+| `next build` (base de développement) | ✅ `/collaborations` statique ; les 10 pages marque pré-générées ; image de partage dynamique ; `sitemap.xml`, `robots.txt` ; proxy actif |
+
+### Ce qui est couvert
+- **Logique** (`src/lib/collaborations.ts`) : regroupement par type dans l'ordre défini, sections vides omises, tous les types couverts ; description de partage (texte saisi tronqué à 160 caractères sur un mot ; sinon texte neutre décrivant uniquement les contenus réels) ; navigation circulaire entre marques ; accords « contenu(s) publié(s) ».
+- **Requêtes** (PostgreSQL réel en mémoire) : page marque = contenus publiés, y compris ceux réservés à la marque, jamais les brouillons ; marque inconnue ou désactivée → `null` ; marque sans contenu → liste vide ; résumés = marques actives seulement, nombre de contenus exact, même ordre que l'accueil.
+- **Bout en bout** :
+  - `/collaborations` : 9 marques actives, Biova absente, compteurs, lien vers chaque page, entrée de menu marquée `aria-current="page"`.
+  - Page marque : nom, description, fil d'Ariane, 5 sections dans l'ordre (Reels, Stories et Highlights, TikTok, Photos UGC, Unboxing), brouillons et contenus d'autres marques absents, badge « Visuel provisoire » sans miniature, liens externes `_blank` + `noopener noreferrer`, photo sans lien non cliquable.
+  - Marque sans contenu : état vide, aucune section, liens Instagram / TikTok réels.
+  - **Statut HTTP 404 réel** (pas seulement `noindex`) pour marque inactive, inconnue, slug mal formé et slug contenant du HTML ; page 404 du site affichée.
+  - Marque créée **après** le build : page rendue à la première visite, puis resservie.
+  - Cache : pages pré-générées servies avec `s-maxage=3600` et l'en-tête de pré-rendu.
+  - Partage : avec les user-agents WhatsApp, facebookexternalhit et Twitterbot, sans JavaScript, le `<head>` contient titre, description, `og:title`, `og:description`, `og:url`, `og:type`, `og:locale`, `og:image` absolue (1200×630), `twitter:card`, URL canonique ; l'image répond 200 `image/png`.
+  - Métadonnées propres à chaque page ; données structurées `BreadcrumbList`.
+  - `sitemap.xml` (marques actives seulement, pas de `/admin`) et `robots.txt`.
+  - Navigation : accueil → toutes les collaborations → marque → marque suivante → fil d'Ariane → accueil ; liens marque depuis la section Marques et le portfolio de l'accueil.
+  - axe-core WCAG 2.2 AA sans violation critique ni sérieuse sur les 3 types de page, en clair et en sombre ; contenu entièrement visible en « mouvement réduit » ; aucun débordement horizontal.
+  - Accueil (suite Phase 2) toujours verte après les changements de navigation.
+
+### Problèmes trouvés et corrigés
+- Une marque inconnue répondait **200** (Cache Components envoie l'en-tête avant `notFound()`) → vérification dans `src/proxy.ts` (D24).
+- Cartes trop étroites à 390 px (bouton « Voir sur Instagram » coupé) → rail horizontal sur mobile, comme le portfolio.
+- Sections d'un seul contenu très vides sur desktop → titre de section collant à gauche, contenus à droite.
+- Halo beige trop lumineux en mode sombre → teinte sauge atténuée.
+- Pastille des plateformes redondante avec le sommaire des sections → retirée.
+
+### Captures
+`docs/captures/phase-3/` : `/collaborations`, page marque complète (Bissane Lab, données de test) et page marque vide (Glow Me) à 1440, 768 et 390 px, plus la page marque en sombre. Image de partage vérifiée visuellement (« Glow Me »).
+
+### Non testé à ce stade
+- Aperçu réel dans WhatsApp / Facebook / LinkedIn : impossible sans URL publique ; vérifié par requêtes avec leurs user-agents.
+- Logos de marque et miniatures distantes : aucun fichier fourni ; l'affichage d'images distantes nécessitera `images.remotePatterns` et la CSP `img-src` du stockage choisi (Phase 5).
+- Invalidation immédiate après modification (dashboard, Phase 5) : d'ici là, revalidation horaire.
+- Appareils réels, Firefox, Safari, lecteurs d'écran réels.

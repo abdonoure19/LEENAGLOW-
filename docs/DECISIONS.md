@@ -84,3 +84,21 @@ GSAP est chargé à la demande, uniquement côté client ; le contenu est visibl
 
 **D22 — Tests de bout en bout isolés.**
 Playwright utilise Edge déjà installé (aucun téléchargement), une base PGlite éphémère en mémoire (port 5434) et un build séparé (`.next-e2e`). Les données « TEST … » (`scripts/e2e-fixtures.ts`) ne peuvent s'insérer que dans cette base : le script refuse toute autre adresse.
+
+## Phase 3
+
+**D23 — « Marque publiée » = marque active.**
+Le schéma n'a qu'un indicateur `is_active` pour les marques : une marque active est publique, une marque inactive est introuvable (404) partout, y compris son image de partage et le plan du site. Les contenus d'une page marque sont ceux qui sont publiés et rattachés à la marque, qu'ils soient cochés « portfolio général » ou non.
+
+**D24 — Vrai code 404 grâce au proxy.**
+Avec Cache Components, la page commence à être envoyée (statut 200) avant que `notFound()` ne s'exécute ; Next.js ajoute alors seulement `noindex`. `src/proxy.ts` vérifie le slug avant le rendu (une colonne, liste gardée 60 s en mémoire) et réécrit vers une page 404 avec le statut 404. Un slug mal formé est refusé sans requête. En cas de panne de base, le proxy laisse passer et la page applique elle-même `notFound()`. La Phase 4 étendra ce même fichier pour protéger `/admin`.
+
+**D25 — Pages marque pré-générées, nouvelles marques à la demande.**
+`generateStaticParams` renvoie les marques actives au build ; une marque créée ensuite est rendue à la première visite puis mise en cache (testé). Cache Components impose au moins un paramètre : sans aucune marque, un slug factice invalide est renvoyé (404 sans requête). Étiquettes de cache : `brand:<slug>`, `brands`, `portfolio`, revalidation horaire en attendant l'invalidation par le dashboard (Phase 5).
+
+**D26 — Aucun faux logo, aucune image de marque inventée.**
+Sans logo fourni, l'identité de la marque est une composition purement typographique « Leena × Marque » (page) ou un numéro d'ordre (carte). L'image de partage (1200×630) est générée côté serveur avec les polices du site, sans aucun visuel de la marque. Polices vendues dans `assets/fonts/` (licence OFL, copiées des paquets @fontsource sans ajouter de dépendance).
+
+**D27 — Pas de routes `GET /api/public/*` pour l'instant.**
+Prévues dans le plan, elles n'ont aucun consommateur : les pages lisent la base côté serveur. Les créer maintenant ajouterait une surface d'attaque et du code non utilisé. À ajouter si une application ou une intégration en a besoin.
+

@@ -1,5 +1,6 @@
 'use client'
 
+import { usePathname } from 'next/navigation'
 import { useEffect } from 'react'
 
 /**
@@ -9,6 +10,8 @@ import { useEffect } from 'react'
  * Désactivé si l'utilisateur préfère réduire les animations.
  */
 export function Motion() {
+  // Relancé à chaque changement de page : le cadre public est partagé entre les routes.
+  const pathname = usePathname()
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     let revert: (() => void) | undefined
@@ -23,12 +26,14 @@ export function Motion() {
 
       const ctx = gsap.context(() => {
         // Introduction du hero (pas de loader : la page est lisible immédiatement).
-        const intro = gsap.timeline({ defaults: { ease: 'power3.out' } })
-        intro
-          .from('[data-hero-word]', { yPercent: 40, opacity: 0, duration: 1, stagger: 0.12 })
-          .from('[data-hero-intro]', { y: 24, opacity: 0, duration: 0.8, stagger: 0.08 }, '-=.7')
-          .from('[data-hero-scene]', { scale: 0.94, opacity: 0, duration: 1.1, stagger: 0.08 }, 0.1)
-          .from('[data-hero-pill]', { y: 20, opacity: 0, duration: 0.7, stagger: 0.1 }, 0.7)
+        if (document.querySelector('[data-hero-word]')) {
+          gsap
+            .timeline({ defaults: { ease: 'power3.out' } })
+            .from('[data-hero-word]', { yPercent: 40, opacity: 0, duration: 1, stagger: 0.12 })
+            .from('[data-hero-intro]', { y: 24, opacity: 0, duration: 0.8, stagger: 0.08 }, '-=.7')
+            .from('[data-hero-scene]', { scale: 0.94, opacity: 0, duration: 1.1, stagger: 0.08 }, 0.1)
+            .from('[data-hero-pill]', { y: 20, opacity: 0, duration: 0.7, stagger: 0.1 }, 0.7)
+        }
 
         // Apparitions au défilement.
         ScrollTrigger.batch('[data-reveal]', {
@@ -62,7 +67,7 @@ export function Motion() {
       cancelled = true
       revert?.()
     }
-  }, [])
+  }, [pathname])
 
   return null
 }

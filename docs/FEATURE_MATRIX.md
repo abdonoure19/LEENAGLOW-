@@ -14,7 +14,7 @@
 
 | Fonctionnalité | Exigence du cahier | Prototype existant | Statut | Action |
 |---|---|---|---|---|
-| Navigation fixe | §4.3, §5.1 : Accueil, À propos, Services, Portfolio, Collaborations, Méthode, FAQ, Contact + « Collaborer » | Services, Unboxing, Portfolio, Marques, Audience, Brief + « Collaborer » | ✅ Phase 2 | Reprendre le style ; aligner les liens sur le cahier ; liens absolus (`/#services`) pour fonctionner depuis les pages marque. |
+| Navigation fixe | §4.3, §5.1 : Accueil, À propos, Services, Portfolio, Collaborations, Méthode, FAQ, Contact + « Collaborer » | Services, Unboxing, Portfolio, Marques, Audience, Brief + « Collaborer » | ✅ Phase 2 (« Collaborations » → `/collaborations` en Phase 3) | Reprendre le style ; aligner les liens sur le cahier ; liens absolus (`/#services`) pour fonctionner depuis les pages marque. |
 | Menu mobile | §4.3, §5.1 : compact et accessible | Plein écran, ouverture circulaire, Échap, blocage du scroll | ✅ Phase 2 | Porter ; ajouter le piège de focus et le retour du focus. |
 | Section active | §5.1 « si pertinent » | Soulignement via calcul au scroll | ✅ Phase 2 | Porter avec `IntersectionObserver`. |
 | Hero | §5.2 : accroche, spécialités, « Envoyer un brief », « Voir mes vidéos », téléphone + email, composition avec **téléphone** et produits, indicateurs animés | Tout sauf le téléphone ; CTA « Voir le portfolio » | ✅ Phase 2 | Porter la scène ; ajouter un mockup de téléphone 9:16 ; libellé « Voir mes vidéos » ; chiffres depuis la base. |
@@ -27,10 +27,10 @@
 | Unboxing — scène spéciale | §3.5 | Boîte animée épinglée au scroll | ✅ Phase 2 | Porter (GSAP via npm). |
 | Spécialités (4) | §5.4 | Grille Skincare / Maquillage / Cheveux / Hygiène | ✅ Phase 2 | Porter. |
 | Studio 3D | Non demandé | Carrousel de produits illustratifs | ➖ Retiré (décision client) | Proposition : retirer en v1 (décision client). |
-| Portfolio général | §5.5 : filtrable par catégorie, 9:16, miniatures, clavier, lien original, lien vers la marque | Filtres, rail 9:16, clavier, liens IG ; données en dur | ✅ Phase 2 (lien marque en Phase 3) | Rendre depuis `portfolio_items` (publiés + `show_in_general_portfolio`) ; ajouter le lien marque ; retirer les faux éléments d'interface Instagram. |
+| Portfolio général | §5.5 : filtrable par catégorie, 9:16, miniatures, clavier, lien original, lien vers la marque | Filtres, rail 9:16, clavier, liens IG ; données en dur | ✅ Phase 2, lien marque ✅ Phase 3 | Rendre depuis `portfolio_items` (publiés + `show_in_general_portfolio`) ; ajouter le lien marque ; retirer les faux éléments d'interface Instagram. |
 | Placeholders identifiés | §3.5, §13.8 | Note discrète en bas | ✅ Phase 2 | Badge visible « Visuel provisoire » sur chaque carte sans miniature. |
-| Section partenaires | §5.6 : marques actives, logo si dispo, nom exact, description, « Découvrir la collaboration », ordre admin, pause au survol | Marquee texte de 10 noms en dur, sans lien | ✅ Phase 2 (liens vers les pages marque en Phase 3) | Garder le marquee (décoratif) + ajouter une grille/liste accessible et cliquable vers chaque page. |
-| Vue « Collaborations » | §4.3 : vue de toutes les marques actives | Absente | ⏳ Phase 3 | Page `/collaborations`. |
+| Section partenaires | §5.6 : marques actives, logo si dispo, nom exact, description, « Découvrir la collaboration », ordre admin, pause au survol | Marquee texte de 10 noms en dur, sans lien | ✅ Phase 2, liens vers les pages marque ✅ Phase 3 | Garder le marquee (décoratif) + ajouter une grille/liste accessible et cliquable vers chaque page. |
+| Vue « Collaborations » | §4.3 : vue de toutes les marques actives | Absente | ✅ Phase 3 | Page `/collaborations` : grille des marques actives, nombre de contenus, état vide. |
 | Méthode (4 étapes) | §5.7 | 4 étapes + ligne animée | ✅ Phase 2 | Porter ; valider « une série de retouches incluse ». |
 | Générateur de brief | §5.8 : 7 champs, validation, aperçu, retour clair, WhatsApp + email | Tous les champs, aperçu live, WhatsApp, email, copie, brouillon local ; **aucune validation** | ✅ Phase 2 | Porter ; ajouter validation (marque et au moins un type obligatoires, date ≥ aujourd'hui), messages d'erreur accessibles, confirmation. |
 | FAQ (5) | §5.9 : accordéon, réponses validées | 5 questions | ✅ Phase 2 | Porter ; faire valider chaque réponse. |
@@ -43,16 +43,16 @@
 
 | Fonctionnalité | Exigence du cahier | Prototype existant | Statut | Action |
 |---|---|---|---|---|
-| Route dynamique `/collaborations/<slug>` | §6.1 : un seul modèle | — | ❌ | Route Next.js `[slug]` rendue côté serveur. |
-| Fil d'Ariane | §6.2 | — | ❌ | Composant + données structurées `BreadcrumbList`. |
-| Logo + nom + description | §6.2 | — | ❌ | Logo si fourni, sinon nom en typo (jamais de faux logo). |
-| Sections par type (Reels, TikTok, Stories/Highlights, Photos, Unboxing, Autres) | §6.2 : seulement les types non vides | — | ❌ | Regroupement par `content_type`, sections vides masquées. |
-| Carte de contenu | §6.3 : miniature, titre, description, type, plateforme, date, bouton « Voir sur… » | — | ❌ | Composant partagé avec le portfolio. |
-| Contenus non intégrables | §6.3, §7.8 : miniature + lien nouvel onglet | — | ❌ | Jamais de lecteur simulé ; `target="_blank" rel="noopener noreferrer"`. |
-| Uniquement marque active + contenus publiés | §6, §9 | — | ❌ | Filtre côté serveur ; 404 propre si marque inactive ou inconnue. |
-| Autres collaborations + retour | §6.2, §6.4 | — | ❌ | Bloc « Autres collaborations ». |
-| CTA « Travailler avec Leena » | §6.2 | — | ❌ | Lien vers `/#brief`. |
-| SEO et Open Graph par marque | §6.4, §11.1 | — | ❌ | `generateMetadata` par slug ; image OG générée. |
+| Route dynamique `/collaborations/<slug>` | §6.1 : un seul modèle | — | ✅ Phase 3 | Route Next.js `[slug]` rendue côté serveur. |
+| Fil d'Ariane | §6.2 | — | ✅ Phase 3 | Composant + données structurées `BreadcrumbList`. |
+| Logo + nom + description | §6.2 | — | ✅ Phase 3 (logo affiché dès qu'il est fourni) | Logo si fourni, sinon nom en typo (jamais de faux logo). |
+| Sections par type (Reels, TikTok, Stories/Highlights, Photos, Unboxing, Autres) | §6.2 : seulement les types non vides | — | ✅ Phase 3 | Regroupement par `content_type`, sections vides masquées. |
+| Carte de contenu | §6.3 : miniature, titre, description, type, plateforme, date, bouton « Voir sur… » | — | ✅ Phase 3 | Composant partagé avec le portfolio. |
+| Contenus non intégrables | §6.3, §7.8 : miniature + lien nouvel onglet | — | ✅ Phase 3 | Jamais de lecteur simulé ; `target="_blank" rel="noopener noreferrer"`. |
+| Uniquement marque active + contenus publiés | §6, §9 | — | ✅ Phase 3 | Filtre côté serveur ; vrai statut 404 si marque inactive ou inconnue (D24). |
+| Autres collaborations + retour | §6.2, §6.4 | — | ✅ Phase 3 | Bloc « Autres collaborations ». |
+| CTA « Travailler avec Leena » | §6.2 | — | ✅ Phase 3 | Lien vers `/#brief`. |
+| SEO et Open Graph par marque | §6.4, §11.1 | — | ✅ Phase 3 | `generateMetadata` par slug ; image OG générée. |
 
 ## 3. Dashboard `/admin`
 
@@ -85,7 +85,7 @@
 | Base persistante | §8, §10.4 | — | ✅ Phase 1 | PostgreSQL : schéma, migration, contraintes testés. |
 | Initialisation des 10 marques sans doublon | §7.6 | Liste en dur | ✅ Phase 1 | Seed idempotent, testé. |
 | Statistiques initiales | §2.1 | Valeurs en dur | ✅ Phase 1 | Seed : 22 300 / 2 281 / 9 895 / 283 100 / 461 400, date 13/12/2026. |
-| API publique | §9 : uniquement actif + publié | — | ❌ | Lecture serveur directe + routes `GET /api/public/*` documentées. |
+| API publique | §9 : uniquement actif + publié | — | 🟡 Phase 3 | Lecture serveur directe (filtres testés) ; routes `GET /api/public/*` reportées tant qu'aucun client n'en a besoin (D27). |
 | API admin protégée | §9 | — | ❌ | Server Actions authentifiées (+ protection CSRF native de Next.js). |
 | Revalidation après modification | §9 | — | ❌ | `revalidateTag` après chaque mutation. |
 | Dernières valeurs valides si échec | §9 | — | ✅ Phase 1 | Cache Components : vérifié base arrêtée. |
@@ -95,7 +95,7 @@
 | En-têtes de sécurité | Sécurité | — | ✅ Phase 1 | CSP, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, HSTS ; vérifiés. |
 | SEO global | §11.1 : titre et description de référence | Titre et description différents | ✅ Phase 1 | Titre et description du cahier dans le layout. |
 | Image de partage | §11.1 | `og-image.png` | 🟡 | Réutiliser en v1 ; URL absolue. |
-| Sitemap / robots | Bonne pratique | — | ❌ | `sitemap.ts` dynamique ; `/admin` exclu et `noindex`. |
+| Sitemap / robots | Bonne pratique | — | ✅ Phase 3 | `sitemap.xml` (marques actives seulement) et `robots.txt` (`/admin`, `/api/` exclus). |
 | Accessibilité | §11.2 | Bonne base | 🟡 | Audit axe + navigation clavier complète. |
 | Responsive (5 formats) | §11.3 | Bonne base | 🟡 | Tests Playwright à 1440, 1280, 768, 390, 360 px. |
 | Tests | §14.5 : réellement exécutés | — | ❌ | Vitest (unitaires), Playwright (scénarios §14). |

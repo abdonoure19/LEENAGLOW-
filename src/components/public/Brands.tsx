@@ -1,4 +1,6 @@
 import Image from 'next/image'
+import Link from 'next/link'
+import { brandPath, COLLABORATIONS_PATH } from '@/lib/collaborations'
 import type { PublicBrand } from '@/lib/db/queries/public'
 import styles from './Brands.module.css'
 
@@ -6,9 +8,9 @@ import styles from './Brands.module.css'
  * Marques partenaires actives (cahier §5.6), dans l'ordre défini par Leena.
  * Le défilement est décoratif ; la liste accessible en dessous fait foi.
  * Sans logo officiel fourni : nom exact en typographie, jamais de faux logo.
- * `hrefFor` (pages de collaboration) est branché en Phase 3.
+ * Chaque marque mène à sa page de collaboration.
  */
-export function Brands({ brands, hrefFor }: { brands: PublicBrand[]; hrefFor?: (slug: string) => string }) {
+export function Brands({ brands }: { brands: PublicBrand[] }) {
   if (brands.length === 0) return null
   const rowA = brands.map((b) => b.name)
   const rowB = [...rowA.slice(Math.ceil(rowA.length / 2)), ...rowA.slice(0, Math.ceil(rowA.length / 2))]
@@ -50,26 +52,25 @@ export function Brands({ brands, hrefFor }: { brands: PublicBrand[]; hrefFor?: (
               ) : null}
               <span className={styles.brandName}>{brand.name}</span>
               {brand.description ? <span className={styles.desc}>{brand.description}</span> : null}
-              {hrefFor ? (
-                <span className={styles.more}>
-                  Découvrir la collaboration <span aria-hidden="true">→</span>
-                </span>
-              ) : null}
+              <span className={styles.more}>
+                Découvrir la collaboration <span aria-hidden="true">→</span>
+              </span>
             </>
           )
           return (
             <li key={brand.slug} data-reveal>
-              {hrefFor ? (
-                <a className={styles.item} href={hrefFor(brand.slug)}>
-                  {content}
-                </a>
-              ) : (
-                <div className={styles.item}>{content}</div>
-              )}
+              <Link className={styles.item} href={brandPath(brand.slug)}>
+                {content}
+              </Link>
             </li>
           )
         })}
       </ul>
+      <p className={`wrap ${styles.all}`}>
+        <Link className="btn btn-ghost" href={COLLABORATIONS_PATH}>
+          Voir toutes les collaborations <span className="arrow">→</span>
+        </Link>
+      </p>
     </section>
   )
 }

@@ -4,7 +4,7 @@ import { drizzle } from 'drizzle-orm/pglite'
 import { migrate } from 'drizzle-orm/pglite/migrator'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import type { Database } from '@/lib/db/client'
-import { selectActiveBrands, selectGeneralPortfolio, selectSettings, selectStatistics } from '@/lib/db/queries/public-data'
+import { selectActiveBrands, selectBrandPage, selectBrandSummaries, selectGeneralPortfolio, selectSettings, selectStatistics } from '@/lib/db/queries/public-data'
 import * as schema from '@/lib/db/schema'
 import { seedDatabase } from '@/lib/db/seed'
 import { INITIAL_BRANDS } from '@/lib/db/seed-data'
@@ -79,5 +79,39 @@ describe('lectures publiques', () => {
     expect(titles).toContain('Marque désactivée')
     expect(titles).not.toContain('Brouillon')
     expect(titles).not.toContain('Page marque seulement')
+  })
+})
+
+describe('pages de collaboration', () => {
+  it('page marque : contenus publiés, y compris réservés à la marque, sans brouillon', async () => {
+    const page = await selectBrandPage(db, 'bissane-lab')
+    expect(page?.brand).toMatchObject({ name: 'Bissane Lab', slug: 'bissane-lab' })
+    const titles = page?.items.map((i) => i.title)
+    expect(titles).toEqual(['Page marque seulement', 'Publié général']) // ordre d'affichage croissant
+    expect(titles).not.toContain('Brouillon')
+    expect(page?.items[1]?.brand).toEqual({ name: 'Bissane Lab', slug: 'bissane-lab' })
+  })
+
+  it('page marque : null pour une marque inconnue ou désactivée', async () => {
+    expect(await selectBrandPage(db, 'inconnue')).toBeNull()
+    await db.update(schema.brands).set({ isActive: false }).where(eq(schema.brands.slug, 'biova'))
+    expect(await selectBrandPage(db, 'biova')).toBeNull()
+  })
+
+  it('page marque active sans contenu : marque présente, liste vide', async () => {
+    const page = await selectBrandPage(db, 'glow-me')
+    expect(page?.brand.name).toBe('Glow Me')
+    expect(page?.items).toEqual([])
+  })
+
+  it('résumés : marques actives seulement, avec le nombre de contenus publiés', async () => {
+    const summaries = await selectBrandSummaries(db)
+    expect(summaries.map((b) => b.slug)).not.toContain('biova')
+    expect(summaries).toHaveLength(9)
+    expect(summaries.find((b) => b.slug === 'bissane-lab')?.contentCount).toBe(2)
+    expect(summaries.find((b) => b.slug === 'glow-me')?.contentCount).toBe(0)
+    expect(typeof summaries[0]?.contentCount).toBe('number')
+    // même ordre que la liste publique des marques
+    expect(summaries.map((b) => b.slug)).toEqual((await selectActiveBrands(db)).map((b) => b.slug))
   })
 })

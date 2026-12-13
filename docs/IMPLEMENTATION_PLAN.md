@@ -34,7 +34,9 @@ Tout le développement se fait **en local** (base PGlite locale + stockage local
 | Tests | Vitest : génération du message de brief, validation du brief ; intégration : requêtes publiques n'exposent ni marque inactive ni contenu brouillon ; Playwright : chargement de `/`, navigation clavier, menu mobile (ouverture, Échap, focus), filtres portfolio, brief invalide bloqué / brief valide → lien WhatsApp correctement encodé ; axe-core sans violation critique ; captures 1440 / 1280 / 768 / 390 / 360 px en clair et en sombre |
 | Validation | Comparaison visuelle côte à côte avec le prototype ; modifier une valeur en base → visible après revalidation |
 
-## Phase 3 — Collaborations
+## Phase 3 — Collaborations ✅ TERMINÉE
+
+> Réalisé : `/collaborations`, `/collaborations/[slug]` (un seul modèle), image de partage par marque, vrai 404 via `src/proxy.ts`, `sitemap.xml`, `robots.txt`, liens depuis l'accueil. Reporté : routes `GET /api/public/*` (D27). Résultats : `docs/TEST_REPORT.md`, captures : `docs/captures/phase-3/`.
 
 **Objectif** : la vue de toutes les marques et la page dynamique de chaque marque.
 
@@ -53,7 +55,7 @@ Tout le développement se fait **en local** (base PGlite locale + stockage local
 | | |
 |---|---|
 | Fonctionnalités | Better Auth (email/mot de passe, inscription désactivée, sessions en base, limitation de débit) + migration de ses tables ; `requireAdmin()` ; `proxy.ts` de redirection ; page de connexion ; déconnexion ; script `npm run admin:create` / réinitialisation ; layout admin (barre latérale desktop, navigation mobile) ; vue d'ensemble (7 indicateurs depuis la base + 4 raccourcis) ; `noindex` |
-| Fichiers | `src/lib/auth/*`, `src/proxy.ts`, `src/app/admin/**`, `scripts/create-admin.ts` |
+| Fichiers | `src/lib/auth/*`, `src/proxy.ts` (existe depuis la Phase 3 : y ajouter la protection de `/admin` sans casser le 404 des marques), `src/app/admin/**`, `scripts/create-admin.ts` |
 | Dépendances | Phase 1 |
 | Tests | Vitest : `requireAdmin` refuse sans session. Playwright : accès anonyme à chaque URL `/admin/*` → redirection ; appel direct d'une action admin sans cookie → refus ; mauvais mot de passe → message générique ; 6ᵉ tentative bloquée ; connexion → déconnexion → retour arrière impossible |
 | Validation | Scénario §14.4 complet |

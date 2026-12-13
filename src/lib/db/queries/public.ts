@@ -4,16 +4,20 @@ import { CACHE_TAGS } from '@/lib/cache-tags'
 import { getDb } from '../client'
 import {
   selectActiveBrands,
+  selectBrandPage,
+  selectBrandSummaries,
   selectGeneralPortfolio,
   selectSettings,
   selectStatistics,
   type PublicBrand,
+  type PublicBrandPage,
+  type PublicBrandSummary,
   type PublicPortfolioItem,
   type PublicSettings,
   type PublicStatistics,
 } from './public-data'
 
-export type { PublicBrand, PublicPortfolioItem, PublicSettings, PublicStatistics }
+export type { PublicBrand, PublicBrandPage, PublicBrandSummary, PublicPortfolioItem, PublicSettings, PublicStatistics }
 
 /*
  * Lectures publiques mises en cache par étiquette. Chaque modification du
@@ -47,4 +51,19 @@ export async function getGeneralPortfolio(): Promise<PublicPortfolioItem[]> {
   cacheTag(CACHE_TAGS.portfolio, CACHE_TAGS.brands)
   cacheLife('hours')
   return selectGeneralPortfolio(getDb())
+}
+
+export async function getBrandSummaries(): Promise<PublicBrandSummary[]> {
+  'use cache'
+  cacheTag(CACHE_TAGS.brands, CACHE_TAGS.portfolio)
+  cacheLife('hours')
+  return selectBrandSummaries(getDb())
+}
+
+/** Le slug fait partie de la clé de cache ; un slug inconnu met aussi en cache « null ». */
+export async function getBrandPage(slug: string): Promise<PublicBrandPage | null> {
+  'use cache'
+  cacheTag(CACHE_TAGS.brand(slug), CACHE_TAGS.brands, CACHE_TAGS.portfolio)
+  cacheLife('hours')
+  return selectBrandPage(getDb(), slug)
 }

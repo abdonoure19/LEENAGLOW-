@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import Link from 'next/link'
 import { CATEGORY_LABELS, CONTENT_TYPE_LABELS, PLATFORM_LABELS, type Category } from '@/lib/domain'
 import type { PublicPortfolioItem } from '@/lib/db/queries/public'
 import { formatDateLong } from '@/lib/format'
@@ -26,7 +27,18 @@ function actionLabel(item: PublicPortfolioItem): string {
  * un nouvel onglet (cahier §6.3, §7.8). Sans miniature fournie, un visuel
  * illustratif est affiché avec la mention « Visuel provisoire ».
  */
-export function ContentCard({ item, brandHref }: { item: PublicPortfolioItem; brandHref?: string }) {
+type Props = {
+  item: PublicPortfolioItem
+  /** Lien vers la page de la marque (masqué si absent). */
+  brandHref?: string
+  /** rail : carte de largeur fixe dans un défilement ; grid : remplit sa cellule. */
+  layout?: 'rail' | 'grid'
+  /** portrait : 9:16 (vidéos) ; photo : 4:5. */
+  format?: 'portrait' | 'photo'
+  showBrand?: boolean
+}
+
+export function ContentCard({ item, brandHref, layout = 'rail', format = 'portrait', showBrand = true }: Props) {
   const placeholder = PLACEHOLDER[item.category]
   const meta = [CONTENT_TYPE_LABELS[item.contentType], item.publicationDate ? formatDateLong(`${item.publicationDate}T12:00:00Z`) : null]
     .filter(Boolean)
@@ -35,7 +47,7 @@ export function ContentCard({ item, brandHref }: { item: PublicPortfolioItem; br
   const visual = (
     <span className={styles.visual}>
       {item.thumbnailUrl ? (
-        <Image src={item.thumbnailUrl} alt="" fill sizes="(max-width: 600px) 70vw, 290px" className={styles.thumb} />
+        <Image src={item.thumbnailUrl} alt="" fill sizes={layout === 'grid' ? '(max-width: 600px) 50vw, 300px' : '(max-width: 600px) 70vw, 290px'} className={styles.thumb} />
       ) : (
         <>
           <span className={styles.placeholderBg} style={{ background: placeholder.bg }} />
@@ -57,7 +69,7 @@ export function ContentCard({ item, brandHref }: { item: PublicPortfolioItem; br
   )
 
   return (
-    <article className={styles.card}>
+    <article className={`${styles.card} ${layout === 'grid' ? styles.grid : ''} ${format === 'photo' ? styles.photo : ''}`}>
       {item.externalUrl ? (
         <a className={styles.link} href={item.externalUrl} target="_blank" rel="noopener noreferrer">
           {visual}
@@ -73,12 +85,12 @@ export function ContentCard({ item, brandHref }: { item: PublicPortfolioItem; br
           {body}
         </div>
       )}
-      {item.brand ? (
+      {showBrand && item.brand ? (
         <p className={styles.brand}>
           {brandHref ? (
-            <a href={brandHref}>
+            <Link href={brandHref}>
               Collaboration {item.brand.name} <span aria-hidden="true">→</span>
-            </a>
+            </Link>
           ) : (
             <>Collaboration {item.brand.name}</>
           )}

@@ -1,4 +1,4 @@
-import { and, asc, desc, eq, isNull, or } from 'drizzle-orm'
+import { and, asc, count, desc, eq, isNull, or } from 'drizzle-orm'
 import type { Category, ContentType, Platform } from '@/lib/domain'
 import type { Database } from '../client'
 import { brands, portfolioItems, settings, statistics } from '../schema'
@@ -103,21 +103,23 @@ export type PublicPortfolioItem = {
  * dont la marque est active (ou contenu général sans marque).
  * Un contenu d'une marque désactivée n'apparaît jamais publiquement.
  */
+const itemColumns = {
+  id: portfolioItems.id,
+  title: portfolioItems.title,
+  description: portfolioItems.description,
+  contentType: portfolioItems.contentType,
+  platform: portfolioItems.platform,
+  externalUrl: portfolioItems.externalUrl,
+  thumbnailUrl: portfolioItems.thumbnailUrl,
+  category: portfolioItems.category,
+  publicationDate: portfolioItems.publicationDate,
+}
+
+const itemOrder = [asc(portfolioItems.displayOrder), desc(portfolioItems.publicationDate), asc(portfolioItems.title)]
+
 export async function selectGeneralPortfolio(db: Database): Promise<PublicPortfolioItem[]> {
   const rows = await db
-    .select({
-      id: portfolioItems.id,
-      title: portfolioItems.title,
-      description: portfolioItems.description,
-      contentType: portfolioItems.contentType,
-      platform: portfolioItems.platform,
-      externalUrl: portfolioItems.externalUrl,
-      thumbnailUrl: portfolioItems.thumbnailUrl,
-      category: portfolioItems.category,
-      publicationDate: portfolioItems.publicationDate,
-      brandName: brands.name,
-      brandSlug: brands.slug,
-    })
+    .select({ ...itemColumns, brandName: brands.name, brandSlug: brands.slug })
     .from(portfolioItems)
     .leftJoin(brands, eq(portfolioItems.brandId, brands.id))
     .where(
@@ -127,9 +129,68 @@ export async function selectGeneralPortfolio(db: Database): Promise<PublicPortfo
         or(isNull(portfolioItems.brandId), eq(brands.isActive, true)),
       ),
     )
-    .orderBy(asc(portfolioItems.displayOrder), desc(portfolioItems.publicationDate), asc(portfolioItems.title))
+    .orderBy(...itemOrder)
   return rows.map(({ brandName, brandSlug, ...item }) => ({
     ...item,
     brand: brandName && brandSlug ? { name: brandName, slug: brandSlug } : null,
   }))
+}
+
+/* ── Pages de collaboration (cahier §6) ─────────────────────────── */
+
+export type PublicBrandSummary = PublicBrand & { contentCount: number }
+
+/**
+ * Marques actives avec le nombre de contenus publiés (tous, y compris
+ * ceux réservés à la page de la marque). Ordre défini par Leena.
+ */
+export async function selectBrandSummaries(db: Database): Promise<PublicBrandSummary[]> {
+  const rows = await db
+    .select({
+      name: brands.name,
+      slug: brands.slug,
+      logoUrl: brands.logoUrl,
+      description: brands.description,
+      category: brands.category,
+      contentCount: count(portfolioItems.id),
+    })
+    .from(brands)
+    .leftJoin(portfolioItems, and(eq(portfolioItems.brandId, brands.id), eq(portfolioItems.isPublished, true)))
+    .where(eq(brands.isActive, true))
+    .groupBy(brands.id)
+    .orderBy(asc(brands.displayOrder), asc(brands.name))
+  return rows.map((r) => ({ ...r, contentCount: Number(r.contentCount) }))
+}
+
+export type PublicBrandPage = {
+  brand: PublicBrand
+  items: PublicPortfolioItem[]
+}
+
+/**
+ * Page d'une marque : null si le slug est inconnu ou la marque inactive
+ * (la page renvoie alors 404). Seuls les contenus publiés sont lus,
+ * qu'ils figurent ou non dans le portfolio général.
+ */
+export async function selectBrandPage(db: Database, slug: string): Promise<PublicBrandPage | null> {
+  const [brand] = await db
+    .select({
+      id: brands.id,
+      name: brands.name,
+      slug: brands.slug,
+      logoUrl: brands.logoUrl,
+      description: brands.description,
+      category: brands.category,
+    })
+    .from(brands)
+    .where(and(eq(brands.slug, slug), eq(brands.isActive, true)))
+  if (!brand) return null
+  const { id, ...publicBrand } = brand
+  const rows = await db
+    .select(itemColumns)
+    .from(portfolioItems)
+    .where(and(eq(portfolioItems.brandId, id), eq(portfolioItems.isPublished, true)))
+    .orderBy(...itemOrder)
+  const ref = { name: publicBrand.name, slug: publicBrand.slug }
+  return { brand: publicBrand, items: rows.map((item) => ({ ...item, brand: ref })) }
 }

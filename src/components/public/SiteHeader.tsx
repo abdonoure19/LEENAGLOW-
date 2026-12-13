@@ -10,6 +10,8 @@ import styles from './SiteHeader.module.css'
 export function SiteHeader() {
   const pathname = usePathname()
   const isHome = pathname === '/'
+  // Hors accueil, l'entrée active dépend de la route (ex. /collaborations/…).
+  const routeSection = pathname.startsWith('/collaborations') ? 'collaborations' : ''
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const solid = !isHome || scrolled
@@ -94,8 +96,8 @@ export function SiteHeader() {
             <Link
               key={link.href}
               href={link.href}
-              className={active === link.section ? styles.on : undefined}
-              aria-current={isHome && active === link.section ? 'location' : undefined}
+              className={(isHome ? active : routeSection) === link.section ? styles.on : undefined}
+              aria-current={isHome ? (active === link.section ? 'location' : undefined) : routeSection === link.section ? 'page' : undefined}
               onClick={() => close(false)}
             >
               {link.label}

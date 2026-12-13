@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { CATEGORIES, CATEGORY_LABELS, type Category } from '@/lib/domain'
 import type { PublicPortfolioItem, PublicSettings } from '@/lib/db/queries/public'
+import { brandPath } from '@/lib/collaborations'
 import { ContentCard } from './ContentCard'
 import styles from './Portfolio.module.css'
 
@@ -113,7 +114,7 @@ export function Portfolio({ items, settings }: { items: PublicPortfolioItem[]; s
               }}
             >
               {visible.map((item) => (
-                <ContentCard key={item.id} item={item} />
+                <ContentCard key={item.id} item={item} brandHref={item.brand ? brandPath(item.brand.slug) : undefined} />
               ))}
             </div>
             <div className={styles.nav}>

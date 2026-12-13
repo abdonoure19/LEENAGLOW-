@@ -8,6 +8,11 @@
   align-content: start;
 }
 
+.grid {
+  flex: none;
+  min-width: 0;
+}
+
 .link {
   position: relative;
   display: block;
@@ -18,6 +23,10 @@
   text-decoration: none;
   box-shadow: 0 30px 50px -30px #000;
   transition: transform 0.5s var(--ease-out), box-shadow 0.5s;
+}
+
+.photo .link {
+  aspect-ratio: 4 / 5;
 }
 
 a.link:hover {
@@ -144,4 +153,9 @@ a.link:hover .placeholderProduct {
   a.link:hover .placeholderProduct {
     transform: none;
   }
+}
+
+/* Sans lien (photo UGC sans publication) : pas de bouton d'action en bas. */
+div.link .text {
+  padding-bottom: 18px;
 }

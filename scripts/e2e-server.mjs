@@ -7,6 +7,7 @@ const run = (cmd) => execSync(cmd, { stdio: 'inherit', shell: true })
 
 run('npm run e2e:prepare')
 run('npx next build')
+run('npx tsx scripts/e2e-fixtures.ts --after-build')
 
 const server = spawn(`npx next start -p ${port}`, { stdio: 'inherit', shell: true })
 const stop = () => server.kill()
