@@ -5,6 +5,8 @@ import { z } from 'zod'
  * Ce module ne doit jamais être importé par un composant client :
  * aucune de ces valeurs n'est préfixée NEXT_PUBLIC_.
  */
+const emptyToUndefined = (v: unknown) => (typeof v === 'string' && v.trim() === '' ? undefined : v)
+
 const schema = z
   .object({
     NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
@@ -28,6 +30,29 @@ const schema = z
       .regex(/^[a-z0-9-]+$/i, 'RATE_LIMIT_IP_HEADER invalide.')
       .optional(),
     TRUSTED_PROXY_IPS: z.string().optional(),
+    STORAGE_DRIVER: z.enum(['local', 's3']).default('local'),
+    UPLOAD_MAX_BYTES: z.coerce
+      .number()
+      .int()
+      .min(1024, 'UPLOAD_MAX_BYTES doit être d’au moins 1024 octets.')
+      .max(20 * 1024 * 1024, 'UPLOAD_MAX_BYTES ne doit pas dépasser 20 Mo.')
+      .default(5 * 1024 * 1024),
+    UPLOAD_LOCAL_DIR: z.string().trim().min(1).default('.uploads'),
+    S3_ENDPOINT: z.preprocess(
+      emptyToUndefined,
+      z.url({ protocol: /^https$/, error: 'S3_ENDPOINT doit être une URL https://' }).optional(),
+    ),
+    S3_REGION: z.string().trim().min(1).default('auto'),
+    S3_BUCKET: z.preprocess(emptyToUndefined, z.string().trim().min(1).optional()),
+    S3_ACCESS_KEY_ID: z.preprocess(emptyToUndefined, z.string().trim().min(1).optional()),
+    S3_SECRET_ACCESS_KEY: z.preprocess(emptyToUndefined, z.string().trim().min(1).optional()),
+    S3_PUBLIC_BASE_URL: z.preprocess(
+      emptyToUndefined,
+      z
+        .url({ protocol: /^https$/, error: 'S3_PUBLIC_BASE_URL doit être une URL https://' })
+        .transform((v) => v.replace(/\/+$/, ''))
+        .optional(),
+    ),
   })
   .superRefine((env, ctx) => {
     if (env.NODE_ENV === 'production' && !env.SITE_URL) {
@@ -39,6 +64,24 @@ const schema = z
         path: ['BETTER_AUTH_SECRET'],
         message: 'BETTER_AUTH_SECRET est obligatoire en production (32 caractères minimum).',
       })
+    }
+    if (env.STORAGE_DRIVER === 's3') {
+      const requiredS3: Array<keyof typeof env> = [
+        'S3_ENDPOINT',
+        'S3_BUCKET',
+        'S3_ACCESS_KEY_ID',
+        'S3_SECRET_ACCESS_KEY',
+        'S3_PUBLIC_BASE_URL',
+      ]
+      for (const key of requiredS3) {
+        if (!env[key]) {
+          ctx.addIssue({
+            code: 'custom',
+            path: [key],
+            message: `${key} est obligatoire lorsque STORAGE_DRIVER=s3.`,
+          })
+        }
+      }
     }
   })
 

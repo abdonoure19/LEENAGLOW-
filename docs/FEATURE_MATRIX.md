@@ -74,7 +74,7 @@
 | Contenu général sans marque | §7.7 | — | ❌ | `brand_id` nullable, choix explicite. |
 | Case « portfolio général » | §7.7 | — | ❌ | Booléen `show_in_general_portfolio`. |
 | Prévisualisation | §7.7 | — | ❌ | Aperçu de la carte dans le formulaire + lien vers la page publique. |
-| Uploads sécurisés | §7.9 : MIME réel, extension, taille, nom sûr, refus exécutables, optimisation, aperçu | — | ❌ | Détection par signature binaire, `sharp` (WebP + redimensionnement, suppression EXIF), noms UUID, limite configurable. |
+| Uploads sécurisés | §7.9 : MIME réel, extension, taille, nom sûr, refus exécutables, optimisation, aperçu | — | ✅ Phase 5B | `file-type` + `sharp` (WebP sans EXIF, UUID), pilotes `local` (`/api/media/[...path]`) et `s3`, `POST/DELETE /api/admin/upload`, `ImageUpload`. |
 | Aperçu du site | §7.3 | — | ❌ | Lien vers le site public dans un nouvel onglet. |
 | Paramètres | §7.3, §8.5 : coordonnées, liens sociaux, texte hero | — | ❌ | Table `settings` limitée ; changement de mot de passe. |
 

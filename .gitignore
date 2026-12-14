@@ -16,6 +16,7 @@ next-env.d.ts
 # local data
 .data/
 .uploads/
+.uploads-e2e/
 
 # tests
 coverage/

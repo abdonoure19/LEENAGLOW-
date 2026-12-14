@@ -41,6 +41,7 @@ export default defineConfig({
       E2E_FIXTURES: '1',
       SITE_URL: `http://127.0.0.1:${PORT}`,
       BETTER_AUTH_SECRET: e2eAuthSecret,
+      UPLOAD_LOCAL_DIR: '.uploads-e2e',
       E2E_ADMIN_PASSWORD: e2eAdminPassword,
       E2E_USER_PASSWORD: e2eUserPassword,
       ...(process.env.E2E_DISABLE_ADMIN_PROXY ? { E2E_DISABLE_ADMIN_PROXY: process.env.E2E_DISABLE_ADMIN_PROXY } : {}),

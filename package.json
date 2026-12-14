@@ -26,14 +26,17 @@
     "test:e2e": "playwright test"
   },
   "dependencies": {
+    "@aws-sdk/client-s3": "^3.1189.0",
     "better-auth": "1.7.30",
     "drizzle-orm": "^0.45.4",
+    "file-type": "^22.3.0",
     "gsap": "^3.15.1",
     "next": "^16.5.1",
     "postgres": "^4.3.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "server-only": "^0.0.1",
+    "sharp": "^0.35.6",
     "zod": "^4.6.7"
   },
   "devDependencies": {

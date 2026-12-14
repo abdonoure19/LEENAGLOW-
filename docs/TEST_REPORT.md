@@ -193,3 +193,19 @@ Captures `docs/captures/phase-3/` : 10 fichiers relus (liste, page complète, pa
 - **Intégration (`admin-stats.test.ts`, PGlite)** : `getAdminStatistics()` et `updateAdminStatistics()` refusées sans session (`UnauthorizedError`) et pour un rôle non-admin (`FORBIDDEN`) ; mise à jour transactionnelle de `statistics` + `statistics_history` avec conservation des 10 derniers relevés uniquement (12 insertions → 10 conservées).
 - **Bout en bout (`z-admin-stats.spec.ts`)** : redirection anonyme et non-admin de `/admin/statistiques` vers `/admin/login` ; validation serveur d'une valeur négative (`aria-invalid`, message d'erreur) ; scénario **§14.1** complet (enregistrement des 5 compteurs → confirmation + historique → persistance après rechargement → mise à jour immédiate sur `/` via `updateTag('statistics')`) ; axe-core WCAG 2.2 AA sans violation critique ni sérieuse (dont accessibilité clavier du tableau scrollable) ; aucun débordement horizontal à 412 px.
 - **Capture générée :** `test-results/admin-statistiques-mobile.png`.
+
+## Phase 5B — Pipeline médias & stockage sécurisé (14/12/2026)
+
+### Vérifications automatisées
+| Commande | Résultat |
+|---|---|
+| `npm run check` | ✅ `tsc --noEmit` 0 erreur · `eslint .` 0 erreur, 0 avertissement · Vitest **147/147 tests, 14 fichiers** (9 nouveaux : `storage.test.ts`, `storage-local.test.ts`) |
+| `npm run test:e2e` (Playwright, Edge, base éphémère) | ✅ **105 réussis, 29 ignorés volontairement, 0 échec** (Phases 2, 3, 4, 5A et 5B) |
+| `E2E_DISABLE_ADMIN_PROXY=1 npx playwright test tests/e2e/admin-no-proxy.spec.ts` | ✅ **2/2 réussis** (desktop + mobile) : `/admin` et `POST /api/admin/upload` (401) protégés même sans proxy |
+| Recherche de secrets dans `.next-e2e/static` | ✅ Aucune fuite de `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`, `UPLOAD_LOCAL_DIR`, `postgres://`, `DATABASE_URL` |
+| `npm audit --omit=dev` | ✅ 0 vulnérabilité en production (4 avis `moderate` préexistants sur `esbuild` via `drizzle-kit` en dev) |
+
+### Couverture Phase 5B
+- **Unitaires (`storage.test.ts`)** : `parseSafeMediaKey` (accepte UUID valides, rejette `..`, `\`, octets nuls, dossiers inconnus) ; `processUploadedImage` avec vrais buffers Sharp + EXIF (ré-encodage WebP réel vérifié par `file-type`, proportions conservées, noms UUID imprévisibles, suppression complète des métadonnées EXIF, rejet d'un `.exe` renommé `.jpg`, rejet SVG, rejet image corrompue, rejet taille > max et dimensions > 10 000 px).
+- **Intégration (`storage-local.test.ts`, PGlite + disque temporaire)** : `LocalStorageDriver` (`put`, `get`, `exists`, `delete`, rejet path traversal) ; `deleteMediaIfUnreferenced` refuse la suppression tant que le média est référencé par une marque puis le supprime après détachement.
+- **Bout en bout (`z-media-upload.spec.ts`, `admin-no-proxy.spec.ts`)** : `POST /api/admin/upload` refusé sans session (`401`) et avec rôle `'user'` (`403`) ; upload admin réel → `201` WebP sans chemin local exposé ; `GET /api/media/...` → `200` `image/webp` + `nosniff` ; rejet faux `.jpg`, SVG et image corrompue (`400`) ; anti path-traversal et média inexistant (`404`) ; suppression contrôlée (`DELETE /api/admin/upload` → `200` puis `404`).

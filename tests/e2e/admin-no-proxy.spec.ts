@@ -20,5 +20,14 @@ test.describe('sécurité /admin sans proxy (E2E_DISABLE_ADMIN_PROXY=1)', () => 
     await page.goto('/admin')
     await expect(page).toHaveURL(/\/admin\/login$/)
     await expect(page.getByRole('main')).not.toContainText('Abonnés Instagram')
+
+    // La route d'upload reste protégée par requireAdmin() même sans proxy.
+    const uploadRes = await request.post('/api/admin/upload', {
+      multipart: {
+        kind: 'logo',
+        file: { name: 'x.png', mimeType: 'image/png', buffer: Buffer.from('not-an-image') },
+      },
+    })
+    expect(uploadRes.status()).toBe(401)
   })
 })

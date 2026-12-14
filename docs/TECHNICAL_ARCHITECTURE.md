@@ -81,7 +81,7 @@ Premier compte : script `npm run admin:create`, qui demande l'email et le mot de
 
 ### 3.7 Stockage des images : **Cloudflare R2** (compatible S3), avec un pilote local en développement
 - Persistant, indépendant des redéploiements, sans frais de sortie de bande passante, 10 Go inclus dans l'offre gratuite.
-- Interface `StorageDriver` (`put`, `delete`, `publicUrl`) avec deux implémentations : `local` (dossier `./.uploads` servi en dev) et `s3` (R2, ou tout service S3 : Supabase Storage, AWS S3…). Changer de fournisseur = changer des variables d'environnement.
+- Interface `StorageDriver` (`put`, `get`, `exists`, `delete`, `publicUrl`, `keyFromUrl`) avec deux implémentations : `local` (dossier `.uploads` servi via `GET /api/media/[...path]` en développement/tests, **non persistant en serverless**) et `s3` (R2 / S3 via `@aws-sdk/client-s3`, inactif tant que `STORAGE_DRIVER=local`). Changer de fournisseur = changer des variables d'environnement.
 - Pipeline d'upload côté serveur :
   1. Limite de taille (5 Mo par défaut, configurable).
   2. Détection du **type réel par signature binaire** (`file-type`), liste blanche JPEG / PNG / WebP / AVIF ; tout le reste refusé (dont SVG, qui peut contenir du script).

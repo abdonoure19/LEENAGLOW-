@@ -2,17 +2,30 @@ import type { NextConfig } from 'next'
 
 const isDev = process.env.NODE_ENV === 'development'
 
+function getS3ImageOrigin(): { origin: string; hostname: string; protocol: 'https' } | null {
+  const raw = process.env.S3_PUBLIC_BASE_URL?.trim()
+  if (!raw) return null
+  try {
+    const parsed = new URL(raw)
+    if (parsed.protocol !== 'https:') return null
+    return { origin: parsed.origin, hostname: parsed.hostname, protocol: 'https' }
+  } catch {
+    return null
+  }
+}
+
+const s3Image = getS3ImageOrigin()
+
 /**
  * Content Security Policy sans nonce : conserve le rendu statique / ISR.
  * 'unsafe-inline' sur script-src est requis par Next.js sans nonce
  * (scripts d'hydratation inline). Aucun script tiers n'est autorisé.
- * Les domaines d'images distants (stockage R2) seront ajoutés en phase 5.
  */
 const csp = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ''}`,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' blob: data:",
+  `img-src 'self' blob: data:${s3Image ? ` ${s3Image.origin}` : ''}`,
   "font-src 'self'",
   "connect-src 'self'",
   "object-src 'none'",
@@ -44,6 +57,13 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   poweredByHeader: false,
   reactStrictMode: true,
+  ...(s3Image
+    ? {
+        images: {
+          remotePatterns: [{ protocol: s3Image.protocol, hostname: s3Image.hostname }],
+        },
+      }
+    : {}),
   async headers() {
     const adminHeaders = [
       { key: 'Cache-Control', value: 'private, no-store, max-age=0' },
