@@ -70,10 +70,10 @@
 | Marques — CRUD | §7.6 | — | ✅ Phase 5C | Liste, création, édition, activation, réordonnancement (Monter/Descendre + D&D), suppression guidée (désactiver / détacher / supprimer avec saisie du nom). |
 | Slug unique | §7.6 | — | ✅ Phase 5C | Généré via `slugify()`, modifiable, contrainte unique DB, invalidation immédiate. |
 | Logo de marque | §7.6, §7.9 | — | ✅ Phase 5C | `ImageUpload` (`kind="logo"`), nettoyage de l'ancien fichier si non référencé. |
-| Contenus — CRUD | §7.7 | — | ❌ | Liste filtrable par marque/statut, création, édition, publication, réordonnancement, suppression confirmée. |
-| Contenu général sans marque | §7.7 | — | ❌ | `brand_id` nullable, choix explicite. |
-| Case « portfolio général » | §7.7 | — | ❌ | Booléen `show_in_general_portfolio`. |
-| Prévisualisation | §7.7 | — | ❌ | Aperçu de la carte dans le formulaire + lien vers la page publique. |
+| Contenus — CRUD | §7.7 | — | ✅ Phase 5D | Liste `/admin/portfolio` filtrable par marque, type, statut et recherche ; création, édition, publication en un clic, réordonnancement, suppression confirmée. |
+| Contenu général sans marque | §7.7 | — | ✅ Phase 5D | `brand_id` nullable, choix « Contenu indépendant (portfolio général) ». |
+| Case « portfolio général » | §7.7 | — | ✅ Phase 5D | Booléen `show_in_general_portfolio`. |
+| Prévisualisation | §7.7 | — | ✅ Phase 5D | Aperçu en direct de la `ContentCard` dans le formulaire. |
 | Uploads sécurisés | §7.9 : MIME réel, extension, taille, nom sûr, refus exécutables, optimisation, aperçu | — | ✅ Phase 5B | `file-type` + `sharp` (WebP sans EXIF, UUID), pilotes `local` (`/api/media/[...path]`) et `s3`, `POST/DELETE /api/admin/upload`, `ImageUpload`. |
 | Aperçu du site | §7.3 | — | ❌ | Lien vers le site public dans un nouvel onglet. |
 | Paramètres | §7.3, §8.5 : coordonnées, liens sociaux, texte hero | — | ❌ | Table `settings` limitée ; changement de mot de passe. |

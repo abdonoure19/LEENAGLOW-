@@ -14,7 +14,7 @@ const ADMIN_NAV: NavItem[] = [
   { kind: 'link', label: 'Vue d’ensemble', href: '/admin' },
   { kind: 'link', label: 'Statistiques', href: '/admin/statistiques' },
   { kind: 'link', label: 'Marques partenaires', href: '/admin/marques' },
-  { kind: 'soon', label: 'Collaborations / Contenus' },
+  { kind: 'link', label: 'Collaborations / Contenus', href: '/admin/portfolio' },
   { kind: 'link', label: 'Aperçu du site', href: '/', external: true },
   { kind: 'soon', label: 'Paramètres' },
 ]

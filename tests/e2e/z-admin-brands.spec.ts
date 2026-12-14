@@ -29,6 +29,7 @@ test.describe('Phase 5C — Marques partenaires (§14.2)', () => {
     await page.getByLabel('Mot de passe').fill(getAdminPassword())
     await page.getByRole('button', { name: 'Se connecter' }).click()
     await expect(page).toHaveURL(/\/admin$/)
+    await page.context().storageState({ path: 'test-results/.admin-auth.json' })
 
     await page.getByRole('link', { name: /Ajouter une marque/ }).click()
     await expect(page).toHaveURL(/\/admin\/marques\/nouvelle$/)

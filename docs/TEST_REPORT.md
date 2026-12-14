@@ -223,3 +223,16 @@ Captures `docs/captures/phase-3/` : 10 fichiers relus (liste, page complète, pa
 - **Intégration (`admin-brands.test.ts`, PGlite + disque temporaire)** : toutes les fonctions refusées sans session / non-admin ; création, unicité slug, remplacement de logo nettoyant l'ancien fichier s'il n'est plus référencé, réordonnancement transactionnel, `ON DELETE RESTRICT` refusant la suppression directe d'une marque avec contenus (`ConflictError`), détachement guidé en brouillons généraux.
 - **Bout en bout (`z-admin-brands.spec.ts`, `admin.spec.ts`)** : accès anonyme et non-admin refusé ; scénario **§14.2** complet (création avec auto-slug + logo réel WebP → visible sur `/collaborations/test-marque-5c` et `sitemap.xml` → désactivation → 404 réel et retrait du sitemap → réordonnancement → dialogue guidé sur Bissane Lab → suppression définitive confirmée par nom) ; axe-core WCAG 2.2 AA sans violation critique ni sérieuse ; aucun débordement horizontal à 412 px.
 - **Capture générée :** `test-results/admin-marques-mobile.png`.
+
+## Phase 5D — Gestion des contenus du portfolio (14/12/2026)
+
+### Vérifications automatisées
+| Commande | Résultat |
+|---|---|
+| `npm run check` | ✅ `tsc --noEmit` 0 erreur · `eslint .` 0 erreur, 0 avertissement · Vitest **156/156 tests, 16 fichiers** (3 nouveaux dans `admin-portfolio.test.ts`) |
+| `npm run test:e2e` (Playwright, Edge, base éphémère) | ✅ **109 réussis, 33 ignorés volontairement, 0 échec** (Phases 2, 3, 4, 5A, 5B, 5C et 5D) |
+
+### Couverture Phase 5D
+- **Intégration (`admin-portfolio.test.ts`, PGlite + disque temporaire)** : toutes les fonctions refusées sans session / non-admin (`UnauthorizedError` / `FORBIDDEN`) ; rejet marque inexistante (`NotFoundError`) ; protection d'un média encore référencé par un autre contenu (suppression bloquée puis effectuée dès que plus aucune référence n'existe) ; publication refusée sans lien sauf `ugc_photo` ; réordonnancement transactionnel.
+- **Bout en bout (`z-admin-portfolio.spec.ts`, `admin.spec.ts`)** : accès anonyme et non-admin refusés ; scénario **§14.3** complet (création d'un brouillon avec miniature WebP réelle → invisible publiquement → publication en un clic → visible sur `/collaborations/bissane-lab` et `/` → création d'un TikTok indépendant → modification + dépublication → réordonnancement persisté après rechargement → filtre par recherche → suppression confirmée) ; axe-core WCAG 2.2 AA sans violation critique ni sérieuse ; aucun débordement horizontal à 412 px.
+- **Capture générée :** `test-results/admin-portfolio-mobile.png`.

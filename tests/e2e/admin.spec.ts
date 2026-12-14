@@ -55,7 +55,7 @@ test.describe('sécurité et socle /admin', () => {
     await expect(page).toHaveURL(/\/admin\/login$/)
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Connexion')
 
-    for (const protectedPath of ['/admin/statistiques', '/admin/marques']) {
+    for (const protectedPath of ['/admin/statistiques', '/admin/marques', '/admin/portfolio']) {
       await page.goto(protectedPath)
       await expect(page).toHaveURL(/\/admin\/login$/)
     }
@@ -89,6 +89,9 @@ test.describe('sécurité et socle /admin', () => {
 
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
     expect(overflow).toBeLessThanOrEqual(0)
+
+    const adminAxe = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze()
+    expect(adminAxe.violations.filter((v) => v.impact === 'critical' || v.impact === 'serious')).toEqual([])
 
     if (test.info().project.name === 'desktop') {
       await page.screenshot({ path: 'test-results/admin-overview-1440.png', fullPage: true })
@@ -127,7 +130,7 @@ test.describe('sécurité et socle /admin', () => {
     expect(await robotsRes.text()).toContain('/admin')
   })
 
-  test('accessibilité axe-core sur /admin/login et /admin', async ({ page }) => {
+  test('accessibilité axe-core sur /admin/login', async ({ page }) => {
     await page.goto('/admin/login')
     const loginAxe = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze()
     expect(loginAxe.violations.filter((v) => v.impact === 'critical' || v.impact === 'serious')).toEqual([])
@@ -135,14 +138,5 @@ test.describe('sécurité et socle /admin', () => {
     if (test.info().project.name === 'desktop') {
       await page.screenshot({ path: 'test-results/admin-login-1440.png', fullPage: true })
     }
-
-    await page.getByLabel('Adresse email').fill(ADMIN_EMAIL)
-    await page.getByLabel('Mot de passe').fill(getAdminPassword())
-    await page.getByRole('button', { name: 'Se connecter' }).click()
-    await expect(page).toHaveURL(/\/admin$/)
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Vue d’ensemble')
-
-    const adminAxe = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze()
-    expect(adminAxe.violations.filter((v) => v.impact === 'critical' || v.impact === 'serious')).toEqual([])
   })
 })

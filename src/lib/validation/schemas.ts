@@ -94,42 +94,60 @@ function hostMatches(url: string, platform: Exclude<Platform, 'other'>): boolean
   }
 }
 
+const portfolioItemFields = {
+  brandId: z
+    .preprocess((v) => (v === '' || v === 'none' ? null : v), z.uuid('Marque invalide.').nullable())
+    .default(null),
+  title: requiredText('Le titre', 120),
+  description: optionalText('Description', 1000),
+  contentType: z.enum(CONTENT_TYPES, { error: 'Choisissez un type de contenu.' }),
+  platform: z.enum(PLATFORMS, { error: 'Choisissez une plateforme.' }),
+  externalUrl: optionalHttpsUrl('Lien de la publication'),
+  category: z.enum(CATEGORIES, { error: 'Choisissez une catégorie.' }),
+  publicationDate: optionalIsoDate('Date de publication'),
+  displayOrder,
+  isPublished: checkbox,
+  showInGeneralPortfolio: checkbox,
+}
+
+function validatePortfolioItemRules(
+  item: {
+    contentType: (typeof CONTENT_TYPES)[number]
+    platform: Platform
+    externalUrl: string | null
+    isPublished: boolean
+  },
+  ctx: z.RefinementCtx,
+) {
+  const expected = PLATFORM_BY_CONTENT_TYPE[item.contentType]
+  if (expected && item.platform !== expected) {
+    ctx.addIssue({ code: 'custom', path: ['platform'], message: 'La plateforme ne correspond pas au type de contenu.' })
+  }
+  if (item.externalUrl && item.platform !== 'other' && !hostMatches(item.externalUrl, item.platform)) {
+    ctx.addIssue({
+      code: 'custom',
+      path: ['externalUrl'],
+      message: `Le lien doit pointer vers ${item.platform === 'instagram' ? 'instagram.com' : 'tiktok.com'}.`,
+    })
+  }
+  // Un contenu publié doit pouvoir être consulté : lien obligatoire,
+  // sauf pour une photo UGC qui peut être montrée par sa seule image.
+  if (item.isPublished && !item.externalUrl && item.contentType !== 'ugc_photo') {
+    ctx.addIssue({ code: 'custom', path: ['externalUrl'], message: 'Ajoutez le lien de la publication avant de publier.' })
+  }
+}
+
 /** Contenu / réalisation (cahier §7.7). La miniature est gérée séparément (upload). */
-export const portfolioItemInputSchema = z
-  .object({
-    brandId: z
-      .preprocess((v) => (v === '' || v === 'none' ? null : v), z.uuid('Marque invalide.').nullable())
-      .default(null),
-    title: requiredText('Le titre', 120),
-    description: optionalText('Description', 1000),
-    contentType: z.enum(CONTENT_TYPES, { error: 'Choisissez un type de contenu.' }),
-    platform: z.enum(PLATFORMS, { error: 'Choisissez une plateforme.' }),
-    externalUrl: optionalHttpsUrl('Lien de la publication'),
-    category: z.enum(CATEGORIES, { error: 'Choisissez une catégorie.' }),
-    publicationDate: optionalIsoDate('Date de publication'),
-    displayOrder,
-    isPublished: checkbox,
-    showInGeneralPortfolio: checkbox,
-  })
-  .superRefine((item, ctx) => {
-    const expected = PLATFORM_BY_CONTENT_TYPE[item.contentType]
-    if (expected && item.platform !== expected) {
-      ctx.addIssue({ code: 'custom', path: ['platform'], message: 'La plateforme ne correspond pas au type de contenu.' })
-    }
-    if (item.externalUrl && item.platform !== 'other' && !hostMatches(item.externalUrl, item.platform)) {
-      ctx.addIssue({
-        code: 'custom',
-        path: ['externalUrl'],
-        message: `Le lien doit pointer vers ${item.platform === 'instagram' ? 'instagram.com' : 'tiktok.com'}.`,
-      })
-    }
-    // Un contenu publié doit pouvoir être consulté : lien obligatoire,
-    // sauf pour une photo UGC qui peut être montrée par sa seule image.
-    if (item.isPublished && !item.externalUrl && item.contentType !== 'ugc_photo') {
-      ctx.addIssue({ code: 'custom', path: ['externalUrl'], message: 'Ajoutez le lien de la publication avant de publier.' })
-    }
-  })
+export const portfolioItemInputSchema = z.object(portfolioItemFields).superRefine(validatePortfolioItemRules)
 export type PortfolioItemInput = z.infer<typeof portfolioItemInputSchema>
+
+export const portfolioItemSaveSchema = z
+  .object({
+    ...portfolioItemFields,
+    thumbnailUrl: optionalMediaUrlSchema,
+  })
+  .superRefine(validatePortfolioItemRules)
+export type PortfolioItemSaveInput = z.infer<typeof portfolioItemSaveSchema>
 
 /** Paramètres publics (cahier §8.5). */
 export const settingsInputSchema = z

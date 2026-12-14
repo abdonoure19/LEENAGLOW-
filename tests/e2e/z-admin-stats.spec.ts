@@ -1,13 +1,6 @@
+import { readFileSync } from 'node:fs'
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
-
-const ADMIN_EMAIL = 'e2e-admin@leenaglow.test'
-
-function getAdminPassword(): string {
-  const pwd = process.env.E2E_ADMIN_PASSWORD
-  if (!pwd) throw new Error('E2E_ADMIN_PASSWORD manquant.')
-  return pwd
-}
 
 test.describe('Phase 5A — Statistiques (§14.1)', () => {
   test('refuse l’accès anonyme à /admin/statistiques', async ({ page }) => {
@@ -19,13 +12,15 @@ test.describe('Phase 5A — Statistiques (§14.1)', () => {
 
   test('scénario §14.1 : validation, sauvegarde, historique, persistance et mise à jour publique', async ({
     page,
+    context,
   }) => {
     test.skip(test.info().project.name !== 'mobile', 'Exécuté après les suites publiques desktop/mobile')
 
-    await page.goto('/admin/login')
-    await page.getByLabel('Adresse email').fill(ADMIN_EMAIL)
-    await page.getByLabel('Mot de passe').fill(getAdminPassword())
-    await page.getByRole('button', { name: 'Se connecter' }).click()
+    const state = JSON.parse(readFileSync('test-results/.admin-auth.json', 'utf8')) as {
+      cookies: Parameters<typeof context.addCookies>[0]
+    }
+    await context.addCookies(state.cookies)
+    await page.goto('/admin')
     await expect(page).toHaveURL(/\/admin$/)
 
     await page.getByRole('link', { name: /Modifier les statistiques/ }).click()

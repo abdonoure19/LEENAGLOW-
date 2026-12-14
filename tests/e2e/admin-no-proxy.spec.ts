@@ -25,6 +25,10 @@ test.describe('sécurité /admin sans proxy (E2E_DISABLE_ADMIN_PROXY=1)', () => 
     await expect(page).toHaveURL(/\/admin\/login$/)
     await expect(page.getByRole('main')).not.toContainText('Bissane Lab')
 
+    await page.goto('/admin/portfolio')
+    await expect(page).toHaveURL(/\/admin\/login$/)
+    await expect(page.getByRole('main')).not.toContainText('TEST Routine du soir')
+
     // La route d'upload reste protégée par requireAdmin() même sans proxy.
     const uploadRes = await request.post('/api/admin/upload', {
       multipart: {

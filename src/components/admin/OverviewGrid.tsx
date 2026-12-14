@@ -110,9 +110,11 @@ export function OverviewGrid({ data }: { data: AdminOverviewData }) {
               <span className={styles.shortcutMeta}>Créer un partenaire →</span>
             </Link>
           </li>
-          <li className={styles.shortcutSoon}>
-            <span className={styles.shortcutTitle}>Ajouter une vidéo</span>
-            <span className={styles.shortcutMeta}>Disponible en Phase 5</span>
+          <li>
+            <Link href="/admin/portfolio/nouveau" className={styles.shortcutLink}>
+              <span className={styles.shortcutTitle}>Ajouter une vidéo</span>
+              <span className={styles.shortcutMeta}>Publier une réalisation →</span>
+            </Link>
           </li>
         </ul>
       </section>
