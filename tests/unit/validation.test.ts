@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import {
   brandInputSchema,
+  changePasswordSchema,
   deleteBrandSchema,
   optionalMediaUrlSchema,
   portfolioItemInputSchema,
@@ -135,5 +136,41 @@ describe('optionalMediaUrlSchema, reorderIdsSchema et deleteBrandSchema', () => 
     const id = '550e8400-e29b-41d4-a716-446655440000'
     expect(deleteBrandSchema.safeParse({ id, mode: 'deactivate' }).success).toBe(true)
     expect(deleteBrandSchema.safeParse({ id, mode: 'invalid' }).success).toBe(false)
+  })
+})
+
+describe('changePasswordSchema', () => {
+  const valid = {
+    currentPassword: 'CurrentStrongPassword!2026',
+    newPassword: 'UpdatedStrongPassword!2026',
+    confirmPassword: 'UpdatedStrongPassword!2026',
+  }
+
+  it('accepte un changement valide (≥ 12 caractères et confirmation identique)', () => {
+    expect(changePasswordSchema.safeParse(valid).success).toBe(true)
+  })
+
+  it('refuse un nouveau mot de passe de moins de 12 caractères', () => {
+    expect(errorsOf(changePasswordSchema.safeParse({ ...valid, newPassword: 'short', confirmPassword: 'short' }))).toContain(
+      'newPassword',
+    )
+  })
+
+  it('refuse une confirmation différente', () => {
+    expect(errorsOf(changePasswordSchema.safeParse({ ...valid, confirmPassword: 'DifferentPassword!2026' }))).toContain(
+      'confirmPassword',
+    )
+  })
+
+  it('refuse un nouveau mot de passe identique à l’actuel', () => {
+    expect(
+      errorsOf(
+        changePasswordSchema.safeParse({
+          currentPassword: valid.currentPassword,
+          newPassword: valid.currentPassword,
+          confirmPassword: valid.currentPassword,
+        }),
+      ),
+    ).toContain('newPassword')
   })
 })

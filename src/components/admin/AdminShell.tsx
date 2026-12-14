@@ -15,8 +15,8 @@ const ADMIN_NAV: NavItem[] = [
   { kind: 'link', label: 'Statistiques', href: '/admin/statistiques' },
   { kind: 'link', label: 'Marques partenaires', href: '/admin/marques' },
   { kind: 'link', label: 'Collaborations / Contenus', href: '/admin/portfolio' },
+  { kind: 'link', label: 'Paramètres', href: '/admin/parametres' },
   { kind: 'link', label: 'Aperçu du site', href: '/', external: true },
-  { kind: 'soon', label: 'Paramètres' },
 ]
 
 type AdminShellProps = {

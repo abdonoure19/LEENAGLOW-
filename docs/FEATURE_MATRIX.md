@@ -75,8 +75,8 @@
 | Case « portfolio général » | §7.7 | — | ✅ Phase 5D | Booléen `show_in_general_portfolio`. |
 | Prévisualisation | §7.7 | — | ✅ Phase 5D | Aperçu en direct de la `ContentCard` dans le formulaire. |
 | Uploads sécurisés | §7.9 : MIME réel, extension, taille, nom sûr, refus exécutables, optimisation, aperçu | — | ✅ Phase 5B | `file-type` + `sharp` (WebP sans EXIF, UUID), pilotes `local` (`/api/media/[...path]`) et `s3`, `POST/DELETE /api/admin/upload`, `ImageUpload`. |
-| Aperçu du site | §7.3 | — | ❌ | Lien vers le site public dans un nouvel onglet. |
-| Paramètres | §7.3, §8.5 : coordonnées, liens sociaux, texte hero | — | ❌ | Table `settings` limitée ; changement de mot de passe. |
+| Aperçu du site | §7.3 | — | ✅ Phase 4 | Lien vers le site public (`/`) dans un nouvel onglet depuis `AdminShell`. |
+| Paramètres | §7.3, §8.5 : coordonnées, liens sociaux, texte hero | — | ✅ Phase 5E | `/admin/parametres` : édition des 9 champs de `settings` (`SettingsForm`, `updateTag('settings')`) et changement de mot de passe (`PasswordForm`, `changePasswordSchema`, révocation des autres sessions). |
 
 ## 4. Données, API, sécurité, qualité
 

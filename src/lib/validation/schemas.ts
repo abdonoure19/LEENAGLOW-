@@ -182,3 +182,31 @@ export const settingsInputSchema = z
     }
   })
 export type SettingsInput = z.infer<typeof settingsInputSchema>
+
+/** Changement de mot de passe administrateur (cahier §13 / D-3). */
+export const changePasswordSchema = z
+  .object({
+    currentPassword: z.string().min(1, 'Veuillez saisir votre mot de passe actuel.').max(128, 'Mot de passe trop long.'),
+    newPassword: z
+      .string()
+      .min(12, 'Le nouveau mot de passe doit contenir au moins 12 caractères.')
+      .max(128, 'Le nouveau mot de passe ne doit pas dépasser 128 caractères.'),
+    confirmPassword: z.string().min(1, 'Veuillez confirmer le nouveau mot de passe.').max(128, 'Mot de passe trop long.'),
+  })
+  .superRefine((data, ctx) => {
+    if (data.newPassword !== data.confirmPassword) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['confirmPassword'],
+        message: 'La confirmation ne correspond pas au nouveau mot de passe.',
+      })
+    }
+    if (data.newPassword === data.currentPassword) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['newPassword'],
+        message: 'Le nouveau mot de passe doit être différent de l’actuel.',
+      })
+    }
+  })
+export type ChangePasswordInput = z.infer<typeof changePasswordSchema>

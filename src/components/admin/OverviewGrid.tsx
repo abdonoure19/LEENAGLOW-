@@ -68,7 +68,7 @@ export function OverviewGrid({ data }: { data: AdminOverviewData }) {
         <span className="kick">Tableau de bord</span>
         <h1 className={styles.title}>Vue d’ensemble</h1>
         <p className={styles.subtitle}>
-          Indicateurs actuels lus depuis la base de données. Les outils d’édition arrivent en Phase 5.
+          Indicateurs actuels lus depuis la base de données et accès rapides à la gestion du site.
         </p>
       </header>
 

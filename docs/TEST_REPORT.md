@@ -236,3 +236,20 @@ Captures `docs/captures/phase-3/` : 10 fichiers relus (liste, page complète, pa
 - **Intégration (`admin-portfolio.test.ts`, PGlite + disque temporaire)** : toutes les fonctions refusées sans session / non-admin (`UnauthorizedError` / `FORBIDDEN`) ; rejet marque inexistante (`NotFoundError`) ; protection d'un média encore référencé par un autre contenu (suppression bloquée puis effectuée dès que plus aucune référence n'existe) ; publication refusée sans lien sauf `ugc_photo` ; réordonnancement transactionnel.
 - **Bout en bout (`z-admin-portfolio.spec.ts`, `admin.spec.ts`)** : accès anonyme et non-admin refusés ; scénario **§14.3** complet (création d'un brouillon avec miniature WebP réelle → invisible publiquement → publication en un clic → visible sur `/collaborations/bissane-lab` et `/` → création d'un TikTok indépendant → modification + dépublication → réordonnancement persisté après rechargement → filtre par recherche → suppression confirmée) ; axe-core WCAG 2.2 AA sans violation critique ni sérieuse ; aucun débordement horizontal à 412 px.
 - **Capture générée :** `test-results/admin-portfolio-mobile.png`.
+
+## Phase 5E — Paramètres publics, mot de passe et clôture Phase 5 (14/12/2026)
+
+### Vérifications automatisées
+| Commande | Résultat |
+|---|---|
+| `npm run check` | ✅ `tsc --noEmit` 0 erreur · `eslint .` 0 erreur, 0 avertissement · Vitest **163/163 tests, 17 fichiers** (4 nouveaux dans `validation.test.ts` + 3 dans `admin-settings.test.ts`) |
+| `npm run test:e2e` (Playwright, Edge, base éphémère) | ✅ **111 réussis, 35 ignorés volontairement, 0 échec** (Phases 2, 3, 4, 5A, 5B, 5C, 5D et 5E) |
+| `E2E_DISABLE_ADMIN_PROXY=1 npx playwright test tests/e2e/admin-no-proxy.spec.ts` | ✅ **2/2 réussis** (desktop + mobile) — `/admin`, `/admin/marques`, `/admin/portfolio`, `/admin/parametres` et `POST /api/admin/upload` protégés sans proxy |
+| `npx drizzle-kit check` | ✅ Schéma Drizzle synchronisé avec `./drizzle` (`Everything's fine`) |
+| `npm audit --omit=dev` | 4 vulnérabilités modérées uniquement via `esbuild` ≤ 0.24.2 dans `drizzle-kit` (CLI de migration/outillage) ; 0 vulnérabilité critique ou élevée |
+
+### Couverture Phase 5E
+- **Unitaire (`validation.test.ts`)** : `changePasswordSchema` (longueur ≥ 12, confirmation identique, différence avec le mot de passe actuel).
+- **Intégration (`admin-settings.test.ts`, PGlite)** : `getAdminSettings` / `updateAdminSettings` refusés sans session ou sans rôle `admin` ; persistance des modifications tout en préservant les champs non modifiés ; Better Auth `changePassword` (mot de passe actuel erroné refusé, révocation des autres sessions, ancien mot de passe refusé, nouveau mot de passe accepté, aucun mot de passe en clair en base).
+- **Bout en bout (`z-admin-settings.spec.ts`)** : accès anonyme refusé ; modification des paramètres publics sur `/admin/parametres` et prise en compte immédiate sur `/` (`updateTag('settings')`) ; changement de mot de passe, maintien de la session courante, révocation d’une seconde session indépendante et connexion avec le nouveau mot de passe ; axe-core WCAG 2.2 AA sans violation critique ni sérieuse ; aucun débordement horizontal à 412 px.
+- **Capture générée :** `test-results/admin-parametres-mobile.png`.
