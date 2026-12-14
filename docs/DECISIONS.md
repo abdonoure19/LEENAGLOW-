@@ -113,3 +113,8 @@ Better Auth lit par défaut `X-Forwarded-For`, ce qui permettrait à un client d
 **D30 — Déconnexion avec rafraîchissement du routeur (`router.push` + `router.refresh`).**
 À la déconnexion, `LogoutButton` appelle `authClient.signOut()` (suppression de la session en base et effacement du cookie), puis navigue vers `/admin/login` avec `router.push('/admin/login')` suivi de `router.refresh()` afin de conserver une entrée d'historique cohérente et d'invalider le cache routeur côté client.
 
+## Phase 5
+
+**D31 — Vérification directe du slug dans `brand-slugs.ts` (suppression du cache mémoire 60 s).**
+En environnement multi-instances ou avec des runtimes séparés (Proxy vs Server Actions), un cache mémoire local de 60 s empêche la prise en compte immédiate d'une marque nouvellement créée ou désactivée (constaté en E2E). `isActiveBrandSlug()` exécute désormais une requête indexée d'une seule ligne sur l'index unique `brands.slug` après validation de forme par `isValidSlug()`, garantissant une cohérence immédiate et multi-instances.
+

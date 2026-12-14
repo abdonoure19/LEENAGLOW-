@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest'
-import { brandInputSchema, portfolioItemInputSchema, settingsInputSchema, statisticsInputSchema } from '@/lib/validation/schemas'
+import {
+  brandInputSchema,
+  deleteBrandSchema,
+  optionalMediaUrlSchema,
+  portfolioItemInputSchema,
+  reorderIdsSchema,
+  settingsInputSchema,
+  statisticsInputSchema,
+} from '@/lib/validation/schemas'
 import { INITIAL_SETTINGS } from '@/lib/db/seed-data'
 
 const errorsOf = (r: { success: boolean; error?: { issues: { path: PropertyKey[] }[] } }) =>
@@ -104,5 +112,28 @@ describe('settingsInputSchema', () => {
   it('refuse un email invalide et un lien social étranger', () => {
     expect(errorsOf(settingsInputSchema.safeParse({ ...INITIAL_SETTINGS, contactEmail: 'pas-un-email' }))).toContain('contactEmail')
     expect(errorsOf(settingsInputSchema.safeParse({ ...INITIAL_SETTINGS, instagramUrl: 'https://example.com/leena' }))).toContain('instagramUrl')
+  })
+})
+
+describe('optionalMediaUrlSchema, reorderIdsSchema et deleteBrandSchema', () => {
+  it('valide les URLs de médias locales et https, et refuse javascript:/http:', () => {
+    expect(optionalMediaUrlSchema.parse('')).toBeNull()
+    expect(optionalMediaUrlSchema.parse('/api/media/brands/550e8400-e29b-41d4-a716-446655440000.webp')).toBe(
+      '/api/media/brands/550e8400-e29b-41d4-a716-446655440000.webp',
+    )
+    expect(optionalMediaUrlSchema.safeParse('javascript:alert(1)').success).toBe(false)
+    expect(optionalMediaUrlSchema.safeParse('/api/media/../../.env').success).toBe(false)
+  })
+
+  it('refuse les doublons dans reorderIdsSchema', () => {
+    const id = '550e8400-e29b-41d4-a716-446655440000'
+    expect(reorderIdsSchema.safeParse([id, id]).success).toBe(false)
+    expect(reorderIdsSchema.safeParse([id]).success).toBe(true)
+  })
+
+  it('valide les modes de deleteBrandSchema', () => {
+    const id = '550e8400-e29b-41d4-a716-446655440000'
+    expect(deleteBrandSchema.safeParse({ id, mode: 'deactivate' }).success).toBe(true)
+    expect(deleteBrandSchema.safeParse({ id, mode: 'invalid' }).success).toBe(false)
   })
 })

@@ -67,9 +67,9 @@
 | Navigation du dashboard | §7.3 : 7 entrées | — | ✅ Phase 4 | Barre latérale desktop, tiroir mobile accessible (`AdminShell`). |
 | Vue d'ensemble | §7.4 : 7 indicateurs + 4 raccourcis | — | ✅ Phase 4 | Requêtes `getAdminOverview()` protégées par `requireAdmin()`. |
 | Statistiques | §7.5 : 5 champs, validation, confirmation, erreurs, historique simple | — | ✅ Phase 5A | Formulaire `/admin/statistiques`, transaction `statistics` + `statistics_history` (10 derniers relevés), `updateTag('statistics')`. |
-| Marques — CRUD | §7.6 | — | ❌ | Liste, création, édition, activation, réordonnancement, suppression confirmée avec bilan des contenus liés. |
-| Slug unique | §7.6 | — | ❌ | Généré depuis le nom, modifiable, contrainte unique, translittération des accents. |
-| Logo de marque | §7.6, §7.9 | — | ❌ | Upload avec aperçu. |
+| Marques — CRUD | §7.6 | — | ✅ Phase 5C | Liste, création, édition, activation, réordonnancement (Monter/Descendre + D&D), suppression guidée (désactiver / détacher / supprimer avec saisie du nom). |
+| Slug unique | §7.6 | — | ✅ Phase 5C | Généré via `slugify()`, modifiable, contrainte unique DB, invalidation immédiate. |
+| Logo de marque | §7.6, §7.9 | — | ✅ Phase 5C | `ImageUpload` (`kind="logo"`), nettoyage de l'ancien fichier si non référencé. |
 | Contenus — CRUD | §7.7 | — | ❌ | Liste filtrable par marque/statut, création, édition, publication, réordonnancement, suppression confirmée. |
 | Contenu général sans marque | §7.7 | — | ❌ | `brand_id` nullable, choix explicite. |
 | Case « portfolio général » | §7.7 | — | ❌ | Booléen `show_in_general_portfolio`. |

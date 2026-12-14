@@ -51,9 +51,14 @@ test.describe('sécurité et socle /admin', () => {
     await page.getByLabel('Mot de passe').fill(getUserPassword())
     await page.getByRole('button', { name: 'Se connecter' }).click()
 
-    // Même avec une session authentifiée, le rôle 'user' est rejeté par requireAdminOrRedirect().
+    // Même avec une session authentifiée, le rôle 'user' est rejeté sur toutes les routes admin.
     await expect(page).toHaveURL(/\/admin\/login$/)
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Connexion')
+
+    for (const protectedPath of ['/admin/statistiques', '/admin/marques']) {
+      await page.goto(protectedPath)
+      await expect(page).toHaveURL(/\/admin\/login$/)
+    }
   })
 
   test('connexion admin, vue d’ensemble §7.4, déconnexion et retour arrière bloqué', async ({ page }) => {

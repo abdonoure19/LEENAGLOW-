@@ -13,7 +13,7 @@ type NavItem =
 const ADMIN_NAV: NavItem[] = [
   { kind: 'link', label: 'Vue d’ensemble', href: '/admin' },
   { kind: 'link', label: 'Statistiques', href: '/admin/statistiques' },
-  { kind: 'soon', label: 'Marques partenaires' },
+  { kind: 'link', label: 'Marques partenaires', href: '/admin/marques' },
   { kind: 'soon', label: 'Collaborations / Contenus' },
   { kind: 'link', label: 'Aperçu du site', href: '/', external: true },
   { kind: 'soon', label: 'Paramètres' },

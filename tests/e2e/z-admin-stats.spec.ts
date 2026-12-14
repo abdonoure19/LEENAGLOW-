@@ -2,7 +2,6 @@ import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
 
 const ADMIN_EMAIL = 'e2e-admin@leenaglow.test'
-const USER_EMAIL = 'e2e-user@leenaglow.test'
 
 function getAdminPassword(): string {
   const pwd = process.env.E2E_ADMIN_PASSWORD
@@ -10,23 +9,9 @@ function getAdminPassword(): string {
   return pwd
 }
 
-function getUserPassword(): string {
-  const pwd = process.env.E2E_USER_PASSWORD
-  if (!pwd) throw new Error('E2E_USER_PASSWORD manquant.')
-  return pwd
-}
-
 test.describe('Phase 5A — Statistiques (§14.1)', () => {
-  test('refuse l’accès anonyme et un compte non-admin à /admin/statistiques', async ({ page }) => {
+  test('refuse l’accès anonyme à /admin/statistiques', async ({ page }) => {
     test.skip(test.info().project.name !== 'mobile', 'Exécuté après les suites publiques desktop/mobile')
-
-    await page.goto('/admin/statistiques')
-    await expect(page).toHaveURL(/\/admin\/login$/)
-
-    await page.getByLabel('Adresse email').fill(USER_EMAIL)
-    await page.getByLabel('Mot de passe').fill(getUserPassword())
-    await page.getByRole('button', { name: 'Se connecter' }).click()
-    await expect(page).toHaveURL(/\/admin\/login$/)
 
     await page.goto('/admin/statistiques')
     await expect(page).toHaveURL(/\/admin\/login$/)

@@ -8,7 +8,8 @@ import { z } from 'zod'
 /** Plafond de sécurité pour les compteurs (colonne PostgreSQL integer). */
 export const MAX_COUNT = 2_000_000_000
 
-const emptyToUndefined = (v: unknown) => (typeof v === 'string' && v.trim() === '' ? undefined : v)
+const emptyToUndefined = (v: unknown) =>
+  v === null || v === undefined || (typeof v === 'string' && v.trim() === '') ? undefined : v
 const trimString = (v: unknown) => (typeof v === 'string' ? v.trim() : v)
 
 /** Compteur obligatoire : entier ≥ 0. Les espaces (« 22 300 ») sont tolérés. */

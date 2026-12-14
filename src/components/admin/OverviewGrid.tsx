@@ -104,9 +104,11 @@ export function OverviewGrid({ data }: { data: AdminOverviewData }) {
               <span className={styles.shortcutMeta}>Mettre à jour les compteurs →</span>
             </Link>
           </li>
-          <li className={styles.shortcutSoon}>
-            <span className={styles.shortcutTitle}>Ajouter une marque</span>
-            <span className={styles.shortcutMeta}>Disponible en Phase 5</span>
+          <li>
+            <Link href="/admin/marques/nouvelle" className={styles.shortcutLink}>
+              <span className={styles.shortcutTitle}>Ajouter une marque</span>
+              <span className={styles.shortcutMeta}>Créer un partenaire →</span>
+            </Link>
           </li>
           <li className={styles.shortcutSoon}>
             <span className={styles.shortcutTitle}>Ajouter une vidéo</span>

@@ -39,7 +39,25 @@ export const slugField = z.preprocess(
     .regex(SLUG_PATTERN, 'Adresse : lettres minuscules, chiffres et tirets uniquement (ex. bissane-lab).'),
 )
 
-/** Marque partenaire (cahier §7.6). Le logo est géré séparément (upload). */
+/** URL de média interne (/api/media/...) ou https:// facultative. */
+export const optionalMediaUrlSchema = z
+  .preprocess(
+    (v) => (typeof v === 'string' && v.trim() === '' ? null : typeof v === 'string' ? v.trim() : v),
+    z
+      .string()
+      .max(512)
+      .refine(
+        (v) =>
+          /^\/api\/media\/(brands|thumbnails|photos)\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.webp$/.test(
+            v,
+          ) || /^https:\/\//.test(v),
+        'URL de média invalide.',
+      )
+      .nullable(),
+  )
+  .default(null)
+
+/** Marque partenaire (cahier §7.6). */
 export const brandInputSchema = z.object({
   name: requiredText('Le nom de la marque', 80),
   slug: slugField,
@@ -49,6 +67,24 @@ export const brandInputSchema = z.object({
   isActive: checkbox,
 })
 export type BrandInput = z.infer<typeof brandInputSchema>
+
+export const brandSaveSchema = brandInputSchema.extend({
+  logoUrl: optionalMediaUrlSchema,
+})
+export type BrandSaveInput = z.infer<typeof brandSaveSchema>
+
+export const reorderIdsSchema = z
+  .array(z.uuid('Identifiant invalide.'))
+  .min(1, 'Liste vide.')
+  .max(500)
+  .refine((ids) => new Set(ids).size === ids.length, 'Identifiants en double.')
+
+export const deleteBrandSchema = z.object({
+  id: z.uuid('Marque invalide.'),
+  mode: z.enum(['deactivate', 'detach', 'delete']),
+  confirmName: z.string().trim().optional(),
+})
+export type DeleteBrandInput = z.infer<typeof deleteBrandSchema>
 
 function hostMatches(url: string, platform: Exclude<Platform, 'other'>): boolean {
   try {
