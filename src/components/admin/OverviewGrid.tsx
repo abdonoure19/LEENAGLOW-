@@ -98,9 +98,11 @@ export function OverviewGrid({ data }: { data: AdminOverviewData }) {
               <span className={styles.shortcutMeta}>Ouvrir la page publique →</span>
             </Link>
           </li>
-          <li className={styles.shortcutSoon}>
-            <span className={styles.shortcutTitle}>Modifier les statistiques</span>
-            <span className={styles.shortcutMeta}>Disponible en Phase 5</span>
+          <li>
+            <Link href="/admin/statistiques" className={styles.shortcutLink}>
+              <span className={styles.shortcutTitle}>Modifier les statistiques</span>
+              <span className={styles.shortcutMeta}>Mettre à jour les compteurs →</span>
+            </Link>
           </li>
           <li className={styles.shortcutSoon}>
             <span className={styles.shortcutTitle}>Ajouter une marque</span>

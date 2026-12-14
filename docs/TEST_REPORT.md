@@ -180,3 +180,16 @@ Captures `docs/captures/phase-3/` : 10 fichiers relus (liste, page complète, pa
 
 ### Captures générées
 `test-results/admin-login-1440.png`, `test-results/admin-overview-1440.png`, `test-results/admin-overview-mobile.png`.
+
+## Phase 5A — Gestion des statistiques (14/12/2026)
+
+### Vérifications automatisées
+| Commande | Résultat |
+|---|---|
+| `npm run check` | ✅ `tsc --noEmit` 0 erreur · `eslint .` 0 erreur, 0 avertissement · Vitest **138/138 tests, 12 fichiers** (2 nouveaux dans `admin-stats.test.ts`) |
+| `npm run test:e2e` (Playwright, Edge, base éphémère) | ✅ **103 réussis, 27 ignorés volontairement, 0 échec** (Phases 2, 3, 4 et 5A) |
+
+### Couverture Phase 5A
+- **Intégration (`admin-stats.test.ts`, PGlite)** : `getAdminStatistics()` et `updateAdminStatistics()` refusées sans session (`UnauthorizedError`) et pour un rôle non-admin (`FORBIDDEN`) ; mise à jour transactionnelle de `statistics` + `statistics_history` avec conservation des 10 derniers relevés uniquement (12 insertions → 10 conservées).
+- **Bout en bout (`z-admin-stats.spec.ts`)** : redirection anonyme et non-admin de `/admin/statistiques` vers `/admin/login` ; validation serveur d'une valeur négative (`aria-invalid`, message d'erreur) ; scénario **§14.1** complet (enregistrement des 5 compteurs → confirmation + historique → persistance après rechargement → mise à jour immédiate sur `/` via `updateTag('statistics')`) ; axe-core WCAG 2.2 AA sans violation critique ni sérieuse (dont accessibilité clavier du tableau scrollable) ; aucun débordement horizontal à 412 px.
+- **Capture générée :** `test-results/admin-statistiques-mobile.png`.
