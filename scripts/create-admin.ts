@@ -8,11 +8,11 @@ async function promptHidden(question: string): Promise<string> {
   if (!stdin.isTTY) {
     throw new Error('Ce script doit être exécuté dans un terminal interactif (TTY).')
   }
-  const rl = createInterface({ input: stdin, output: stdout, terminal: true })
   try {
     stdout.write(question)
     // Masque la saisie caractère par caractère en mode raw.
     stdin.setRawMode(true)
+    stdin.resume()
     let value = ''
     for await (const chunk of stdin) {
       const str = chunk.toString('utf8')
@@ -35,7 +35,7 @@ async function promptHidden(question: string): Promise<string> {
     return value
   } finally {
     if (stdin.isTTY) stdin.setRawMode(false)
-    rl.close()
+    stdin.pause()
   }
 }
 
