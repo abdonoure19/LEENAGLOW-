@@ -19,7 +19,10 @@ export function Motion() {
 
     ;(async () => {
       const [{ gsap }, { ScrollTrigger }] = await Promise.all([import('gsap'), import('gsap/ScrollTrigger')])
-      // Laisser React terminer l'hydratation avant que GSAP ne modifie les attributs `style`.
+      // Attendre la fin du chargement/hydratation streaming avant que GSAP ne modifie `style`.
+      if (document.readyState !== 'complete') {
+        await new Promise<void>((resolve) => window.addEventListener('load', () => resolve(), { once: true }))
+      }
       await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()))
       if (cancelled) return
       gsap.registerPlugin(ScrollTrigger)
