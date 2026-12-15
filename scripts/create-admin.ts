@@ -39,21 +39,32 @@ async function promptHidden(question: string): Promise<string> {
   }
 }
 
+function readArg(flag: string): string | undefined {
+  const idx = process.argv.indexOf(flag)
+  return idx !== -1 ? process.argv[idx + 1] : undefined
+}
+
 async function main() {
-  const rl = createInterface({ input: stdin, output: stdout })
-  let email = ''
-  let name = ''
-  try {
-    email = await rl.question('Email administratrice : ')
-    name = await rl.question('Nom affiché (défaut : Leena) : ')
-  } finally {
-    rl.close()
+  let email = readArg('--email') ?? ''
+  let name = readArg('--name') ?? ''
+  let password = readArg('--password') ?? ''
+
+  if (!email || !name) {
+    const rl = createInterface({ input: stdin, output: stdout })
+    try {
+      if (!email) email = await rl.question('Email administratrice : ')
+      if (!name) name = await rl.question('Nom affiché (défaut : Leena) : ')
+    } finally {
+      rl.close()
+    }
   }
 
-  const password = await promptHidden('Mot de passe (12 caractères minimum) : ')
-  const confirm = await promptHidden('Confirmer le mot de passe : ')
-  if (password !== confirm) {
-    throw new Error('Les deux mots de passe ne correspondent pas.')
+  if (!password) {
+    password = await promptHidden('Mot de passe (12 caractères minimum) : ')
+    const confirm = await promptHidden('Confirmer le mot de passe : ')
+    if (password !== confirm) {
+      throw new Error('Les deux mots de passe ne correspondent pas.')
+    }
   }
 
   const created = await createAdminUser(getDb(), { email, name, password })
