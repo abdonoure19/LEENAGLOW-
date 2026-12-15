@@ -19,6 +19,8 @@ export function Motion() {
 
     ;(async () => {
       const [{ gsap }, { ScrollTrigger }] = await Promise.all([import('gsap'), import('gsap/ScrollTrigger')])
+      // Laisser React terminer l'hydratation avant que GSAP ne modifie les attributs `style`.
+      await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()))
       if (cancelled) return
       gsap.registerPlugin(ScrollTrigger)
       // Animations calées sur le temps réel : sur un appareil lent, l'intro ne traîne pas.
